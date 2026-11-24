@@ -1,25 +1,42 @@
-name: Kontroller Python-syntaks
+name: CI/CD
 
 on:
-  push:
   pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
 
-permissions:
-  contents: read
+concurrency:
+  group: production
+  cancel-in-progress: false
 
 jobs:
-  syntax:
-    name: Python-syntaks
+  test:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Hent repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Sett opp Python
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Kontroller Python-filer
+      - name: Check Python files
         run: python -m compileall -q -x '(^|/)(\.git|\.venv|venv|env)(/|$)' .
+
+  deploy:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: self-hosted
+    environment: production
+
+    steps:
+      - name: Deploy
+        run: |
+          cd /opt/best-lan
+          git pull origin main
+          sudo systemctl restart discordbot.service
