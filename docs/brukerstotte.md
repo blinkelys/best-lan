@@ -2,9 +2,9 @@
 
 ## 1. Målgruppe og brukeropplevelse
 
-- Hvem skal bruke tjenesten? [Fyll ut]
-- Hvilke forkunnskaper forventes? [Fyll ut]
-- Hvordan har målgruppen påvirket språk, kanaler og botfunksjoner? [Fyll ut]
+- Hvem skal bruke tjenesten? [Alle som vil være med på BESTE lanet i Verda.]
+- Hvilke forkunnskaper forventes? [At dem har lyst å dra på LAN.]
+- Hvordan har målgruppen påvirket språk, kanaler og botfunksjoner? [De er relatert til prat, gaming, og plannlegging for LAN.]
 
 ## 2. Kanaler og kategorier
 
