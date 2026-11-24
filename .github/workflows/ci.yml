@@ -39,4 +39,6 @@ jobs:
         run: |
           cd /opt/best-lan
           git pull origin main
+          /opt/best-lan/.venv/bin/pip install -r requirements.txt
           sudo /usr/bin/systemctl restart discordbot.service
+          sudo /usr/bin/systemctl status discordbot.service --no-pager
