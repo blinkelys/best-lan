@@ -103,7 +103,9 @@ def pull_request_embed(event):
 
 
 def main():
-    token = os.environ.get("DISCORD_TOKEN")
+    # Fjern linjeskift, mellomrom og anførselstegn som kan følge med når
+    # secreten limes inn eller kopieres fra en .env-fil.
+    token = (os.environ.get("DISCORD_TOKEN") or "").strip().strip("\"'")
     channel_id = os.environ.get("DISCORD_CHANNEL_ID")
     event_name = os.environ.get("GITHUB_EVENT_NAME")
     event_path = os.environ.get("GITHUB_EVENT_PATH")
