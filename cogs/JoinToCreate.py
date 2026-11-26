@@ -1,67 +1,10 @@
 import discord
 from discord.ext import commands
-from discord.ui import View, Select, Button, Modal, TextInput
+from discord.ui import View, Select, UserSelect
 
-# --- KONFIGURASJON FOR DIN NYE SERVER ---
-# Bytt ut disse med ID-ene fra din andre server:
+# --- KONFIGURASJON ---
 TRIGGER_CHANNEL_ID = 1575416554013724672  # ID-en til "Join to create"-kanalen
-CATEGORY_ID = 1574333483277353022        # ID-en til kategorien der rommene skal opprettes
-
-
-class UserAccessModal(Modal):
-    def __init__(self, channel: discord.VoiceChannel, allow: bool):
-        title = "Gi tilgang til bruker" if allow else "Blokker bruker"
-        super().__init__(title=title)
-        self.channel = channel
-        self.allow = allow
-
-        self.user_input = TextInput(
-            label="Brukernavn eller ID",
-            placeholder="Skriv inn brukernavn (f.eks. brukernavn)...",
-            required=True,
-            max_length=50
-        )
-        self.add_item(self.user_input)
-
-    async def on_submit(self, interaction: discord.Interaction):
-        query = self.user_input.value.strip().lower()
-        guild = interaction.guild
-        target_member = None
-
-        for member in guild.members:
-            if (
-                str(member.id) == query
-                or member.name.lower() == query
-                or member.display_name.lower() == query
-            ):
-                target_member = member
-                break
-
-        if not target_member:
-            await interaction.response.send_message(
-                f"Fant ingen på serveren som heter **{self.user_input.value}**.",
-                ephemeral=True
-            )
-            return
-
-        if target_member == interaction.user:
-            await interaction.response.send_message("Du kan ikke endre tilgang for deg selv.", ephemeral=True)
-            return
-
-        if self.allow:
-            await self.channel.set_permissions(target_member, connect=True, view_channel=True)
-            await interaction.response.send_message(
-                f"✅ {target_member.mention} har fått tilgang til kanalen.",
-                ephemeral=True
-            )
-        else:
-            await self.channel.set_permissions(target_member, connect=False)
-            if target_member in self.channel.members:
-                await target_member.move_to(None)
-            await interaction.response.send_message(
-                f"🚫 {target_member.mention} har blitt blokkert fra kanalen.",
-                ephemeral=True
-            )
+CATEGORY_ID = 1574333483277353022        # ID-en til kategorien der rommene opprettes
 
 
 class ChannelControlView(View):
@@ -113,21 +56,61 @@ class ChannelControlView(View):
         limit_text = str(limit) if limit > 0 else "Ubegrenset"
         await interaction.response.send_message(f"Brukergrense satt til: **{limit_text}**", ephemeral=True)
 
-    # 3. Knapp for å legge til bruker
-    @discord.ui.button(label="Legg til bruker", style=discord.ButtonStyle.success, emoji="➕")
-    async def allow_user_btn(self, interaction: discord.Interaction, button: Button):
+    # 3. Søkbar bruker-velger for å GI TILGANG
+    @discord.ui.select(
+        cls=UserSelect,
+        placeholder="➕ Velg person(er) som får bli med...",
+        min_values=1,
+        max_values=5
+    )
+    async def allow_user_select(self, interaction: discord.Interaction, select: UserSelect):
         if interaction.user != self.owner:
-            await interaction.response.send_message("Bare eieren kan gjøre dette!", ephemeral=True)
+            await interaction.response.send_message("Bare eieren av kanalen kan gjøre dette!", ephemeral=True)
             return
-        await interaction.response.send_modal(UserAccessModal(self.channel, allow=True))
 
-    # 4. Knapp for å blokkere bruker
-    @discord.ui.button(label="Blokker bruker", style=discord.ButtonStyle.danger, emoji="🚫")
-    async def block_user_btn(self, interaction: discord.Interaction, button: Button):
+        added_users = []
+        for target_member in select.values:
+            if target_member == self.owner or target_member.bot:
+                continue
+            await self.channel.set_permissions(target_member, connect=True, view_channel=True)
+            added_users.append(target_member.mention)
+
+        if added_users:
+            await interaction.response.send_message(
+                f"✅ {', '.join(added_users)} har nå fått tilgang til å bli med i kanalen.",
+                ephemeral=True
+            )
+        else:
+            await interaction.response.send_message("Kunne ikke endre tilgang for valgte bruker(e).", ephemeral=True)
+
+    # 4. Søkbar bruker-velger for å BLOKKERE / KASTE UT
+    @discord.ui.select(
+        cls=UserSelect,
+        placeholder="🚫 Velg person(er) som skal blokkeres...",
+        min_values=1,
+        max_values=5
+    )
+    async def block_user_select(self, interaction: discord.Interaction, select: UserSelect):
         if interaction.user != self.owner:
-            await interaction.response.send_message("Bare eieren kan gjøre dette!", ephemeral=True)
+            await interaction.response.send_message("Bare eieren av kanalen kan gjøre dette!", ephemeral=True)
             return
-        await interaction.response.send_modal(UserAccessModal(self.channel, allow=False))
+
+        blocked_users = []
+        for target_member in select.values:
+            if target_member == self.owner or target_member.bot:
+                continue
+            await self.channel.set_permissions(target_member, connect=False)
+            if target_member in self.channel.members:
+                await target_member.move_to(None)
+            blocked_users.append(target_member.mention)
+
+        if blocked_users:
+            await interaction.response.send_message(
+                f"🚫 {', '.join(blocked_users)} er nå blokkert fra kanalen.",
+                ephemeral=True
+            )
+        else:
+            await interaction.response.send_message("Kunne ikke blokkere valgte bruker(e).", ephemeral=True)
 
 
 class JoinToCreate(commands.Cog):
@@ -137,7 +120,6 @@ class JoinToCreate(commands.Cog):
 
     @commands.Cog.listener()
     async def on_voice_state_update(self, member: discord.Member, before: discord.VoiceState, after: discord.VoiceState):
-        # 1. Sjekk om brukeren joinet trigger-kanalen
         if after.channel and after.channel.id == TRIGGER_CHANNEL_ID:
             guild = member.guild
             category = guild.get_channel(CATEGORY_ID) if CATEGORY_ID else None
@@ -145,7 +127,7 @@ class JoinToCreate(commands.Cog):
             channel_name = f"🔊│ {member.display_name}'s rom"
 
             try:
-                # Starter STENGT for alle andre (connect=False for default_role)
+                # Starter STENGT for alle andre
                 overwrites = {
                     guild.default_role: discord.PermissionOverwrite(connect=False),
                     member: discord.PermissionOverwrite(connect=True, manage_channels=True, move_members=True, view_channel=True),
@@ -158,7 +140,6 @@ class JoinToCreate(commands.Cog):
                     overwrites=overwrites
                 )
 
-                # Sjekk rask utlogging (race condition)
                 if not member.voice or member.voice.channel != after.channel:
                     await new_channel.delete(reason="User left before the channel was ready.")
                     return
@@ -166,14 +147,13 @@ class JoinToCreate(commands.Cog):
                 await member.move_to(new_channel)
                 self.active_channels[new_channel.id] = member.id
 
-                # Sender embed der den tagger eieren med {member.mention}
                 embed = discord.Embed(
                     title=f"Velkommen til din midlertidige kanal, {member.display_name}!",
                     description=(
                         f"Hei {member.mention}! Rommet ditt har startet **låst** for andre.\n\n"
-                        "• **Personvern**: Åpne rommet slik at andre kan joine fritt, eller hold det privat.\n"
+                        "• **Personvern**: Åpne rommet for alle, eller hold det privat.\n"
                         "• **Brukergrense**: Sett maks antall personer.\n"
-                        "• **Legg til / Blokker**: Gi spesifikke personer tilgang eller kast dem ut."
+                        "• **Velg personer**: Søk opp og velg opptil 5 personer om gangen for å gi tilgang eller blokkere."
                     ),
                     color=discord.Color.blue()
                 )
@@ -187,7 +167,6 @@ class JoinToCreate(commands.Cog):
             except Exception as e:
                 print(f"Feil ved opprettelse av talekanal: {e}")
 
-        # 2. Sjekk om kanalen blir tom og slett den
         if before.channel and before.channel.id in self.active_channels:
             if len(before.channel.members) == 0:
                 try:
