@@ -30,6 +30,7 @@ Vi skal utvikle og drifte et lite digitalt community med Discord-server og en eg
 - `.env.example`: Eksempel på nødvendige miljøvariabler, uten hemmeligheter.
 - `deploy/`: Mal for systemd-tjenesten.
 - `.github/workflows/ci.yml`: Automatisk syntakskontroll.
+- `.github/workflows/discord-log.yml` + `scripts/github_discord_log.py`: Sender logg av hver push og PR til Discord-kanalen. Krever GitHub-secret `DISCORD_TOKEN`.
 - `docs/`: Gruppas dokumentasjon.
 
 Tilpass oversikten til filene som faktisk finnes i repositoryet. En eventuell eksempelkommando i malen er bare en demonstrasjon og erstatter ikke gruppas egen nyttige botfunksjon.

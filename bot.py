@@ -4,6 +4,11 @@ import os
 
 import utils
 from discord.ext import commands
+from dotenv import load_dotenv
+
+# Leser .env ved lokal utvikling. Variabler som allerede er satt
+# (f.eks. fra systemd sin EnvironmentFile) blir ikke overskrevet.
+load_dotenv()
 
 PREFIX = '!'
 
