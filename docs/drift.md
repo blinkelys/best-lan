@@ -68,10 +68,10 @@ top
 
 ## 5. CI og oppdatering
 
-- Workflow-fil: [For eksempel .github/workflows/ci.yml]
-- Driftsgren: [For eksempel main]
-- Hvordan sikrer vi at CI er godkjent før utrulling? [Fyll ut]
-- Hvordan startes oppdateringen? [SSH / autorisert Discord-kommando / separat tjeneste]
+- Workflow-fil: .github/workflows/ci.yml kjører github actions runner på lokal runner hos serveren. Discord-log kjører en cloud hosted runner som skriver log på commits til main fra github for å holde admins oppdatert på endringene.
+- Driftsgren: runner av main, merger alt inn fra andre branches.
+- Hvordan sikrer vi at CI er godkjent før utrulling? Kjører flere test funksjoner bygd inn i python for å sikre syntax og at prosjektet bygger sikkelig før det blir deployet til serveren.
+- Hvordan startes oppdateringen? Oppdateringen starter ved pull på github main branch (remote main), og kjører en lokal github actions runner som tester og deployer koden automatisk.
 
 Rutine:
 
@@ -111,7 +111,18 @@ GitHub versjonskontrollerer koden, men tar ikke automatisk backup av lokale data
 
 ## 7. Laptop og vedlikehold
 
-- Strøm og lokk-lukking: [Oppsett og test]
-- Hvilemodus: [Oppsett og test]
+- Strøm og lokk-lukking: Laptop er "installert" i distro racket hos gaming rommet, hvor vi har direkte ethernet og strøm tilgang for å sikre kontinulerilig drift. Fant ut via ubuntu dokumentasjon at man kunne sette Lid Behaviour og power button behaviour i `/etc/systemd/logind.conf`. Der konfigurerte jeg følgende flagg:
+HandlePowerKey=ignore
+HandlePowerKeyLongPress=ignore
+HandleRebootKey=ignore
+HandleRebootKeyLongPress=ignore
+HandleSuspendKey=ignore
+HandleSuspendKeyLongPress=ignore
+HandleHibernateKey=ignore
+HandleHibernateKeyLongPress=ignore
+HandleLidSwitch=ignore
+HandleLidSwitchExternalPower=ignore
+HandleLidSwitchDocked=ignore
+- Hvilemodus: Sikrett ved flag over at knappen ikke skulle påvirke system status. Siden serveren kjører ubuntu server, går den ikke inn i hvilemodus ved standard konfigurasjon.
 - Sikkerhetsoppdateringer: [Rutine og ansvar]
-- Ved avslutning av prosjektet: [Overlevering, sletting av lokale data og tilbakekalling av tilgang]
+- Ved avslutning av prosjektet: overlevering av prosjektet skjer over github, og evt fysisk overlevering av laptop med notat om innlogging. Sletting av data går som følgende: wipe ubuntu med ny ubuntu install, slett discord server, slett discord dev team. Dette forsikrer att all dataen blir fjernet permanent.
