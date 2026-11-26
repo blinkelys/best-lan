@@ -57,7 +57,7 @@ async def update(ctx):
             process = await asyncio.create_subprocess_exec(
                 "/usr/bin/git",
                 "-C",
-                "/opt/discordbot",
+                os.path.dirname(os.path.abspath(__file__)),
                 *args,
                 stdout=asyncio.subprocess.PIPE,
                 stderr=asyncio.subprocess.PIPE,

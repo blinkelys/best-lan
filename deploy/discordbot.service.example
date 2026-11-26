@@ -5,14 +5,14 @@ After=network-online.target
 
 [Service]
 Type=simple
-User=discordbot
-Group=discordbot
-WorkingDirectory=/opt/discordbot
+User=discord
+Group=discord
+WorkingDirectory=/opt/best-lan
 
 EnvironmentFile=/etc/discordbot/bot.env
 Environment=PYTHONUNBUFFERED=1
 
-ExecStart=/opt/discordbot/.venv/bin/python /opt/discordbot/bot.py
+ExecStart=/opt/best-lan/.venv/bin/python /opt/best-lan/bot.py
 
 Restart=on-failure
 RestartSec=10

@@ -5,7 +5,6 @@ import os
 import utils
 from discord.ext import commands
 
-TOKEN = os.environ["DISCORD_BOT_TOKEN"]
 PREFIX = '!'
 
 class DiscordBot(commands.Bot):
@@ -20,7 +19,11 @@ async def main():
 
     await utils.setup_bot(bot)
 
-    await bot.start(TOKEN)
+    token = os.environ.get("DISCORD_TOKEN")
+    if not token:
+        raise SystemExit("DISCORD_TOKEN er ikke satt (se /etc/discordbot/bot.env på serveren).")
+
+    await bot.start(token)
 
 if __name__=='__main__':
     asyncio.run(main())
