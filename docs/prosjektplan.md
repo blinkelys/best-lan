@@ -4,11 +4,11 @@ Fyll ut før dere begynner å bygge løsningen. Oppdater planen når dere endrer
 
 ## 1. Tema og målgruppe
 
-- **Tema:** [Fyll ut]
-- **Målgruppe:** [Hvem skal bruke serveren?]
-- **Behov:** [Hva trenger målgruppen hjelp til?]
-- **Formål:** [Hva skal tjenesten oppnå?]
-- **Avgrensning:** [Hva skal dere ikke lage?]
+- **Tema:** Lan Party Discord bot og server for enkel management og system.
+- **Målgruppe:** Deltakere og administratorer av dataparty.
+- **Behov:** Enkel utlevering av info, forenklings verktøy, compo systemer osv.
+- **Formål:** Gjøre info flyten ryddigere, automatisere systemer og gjøre det lettere for administratorer å gjennomføre LAN.
+- **Avgrensning:** Ikke en regnbue fest med full root access til NASA sine kontor pcer.
 
 ## 2. Planlagte botfunksjoner
 
