@@ -123,6 +123,9 @@ HandleHibernateKeyLongPress=ignore
 HandleLidSwitch=ignore
 HandleLidSwitchExternalPower=ignore
 HandleLidSwitchDocked=ignore
+IdleAction=ignore
+
+I tilegg skrudde jeg av følgende tjenester: sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target
 - Hvilemodus: Sikrett ved flag over at knappen ikke skulle påvirke system status. Siden serveren kjører ubuntu server, går den ikke inn i hvilemodus ved standard konfigurasjon.
 - Sikkerhetsoppdateringer: [Rutine og ansvar]
 - Ved avslutning av prosjektet: overlevering av prosjektet skjer over github, og evt fysisk overlevering av laptop med notat om innlogging. Sletting av data går som følgende: wipe ubuntu med ny ubuntu install, slett discord server, slett discord dev team. Dette forsikrer att all dataen blir fjernet permanent.
