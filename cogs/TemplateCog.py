@@ -1,4 +1,5 @@
 import discord
+from discord import app_commands
 from discord.ext import commands
 
 
@@ -11,9 +12,11 @@ class TemplateCog(commands.Cog):
     async def on_ready(self):
         print("Template ready")
 
-    @commands.command(name="test")
-    async def template(self, ctx):
-        await ctx.send('this is a template command :) og jeg blir oppdatert gjennom github og discord)')
+    @app_commands.command(name="test", description="A template command")
+    async def template(self, interaction: discord.Interaction):
+        await interaction.response.send_message(
+            'this is a template command :) og jeg blir oppdatert gjennom github og discord)'
+        )
 
 
 async def setup(bot):

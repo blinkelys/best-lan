@@ -18,7 +18,7 @@ Syntakskontroll er minstekravet til automatisert kontroll. Oppstart og funksjona
 | Oppdatering av botkode | Ny versjon hentes og fungerer etter aktivering | [Fyll ut] | [Commit-ID/resultat] |
 | Gjenoppretting fra backup | Avtalte data eller konfigurasjon gjenopprettes | [Fyll ut] | [Bevis] |
 
-Hvis dere har `!update` og cog-reload, test også:
+Hvis dere har `/update` og cog-reload, test også:
 
 | Test | Forventet resultat | Faktisk resultat |
 |---|---|---|

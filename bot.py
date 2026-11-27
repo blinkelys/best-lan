@@ -10,17 +10,18 @@ from dotenv import load_dotenv
 # (f.eks. fra systemd sin EnvironmentFile) blir ikke overskrevet.
 load_dotenv()
 
-PREFIX = '!'
-
 class DiscordBot(commands.Bot):
     async def setup_hook(self):
-        await self.tree.sync()
+        synced = await self.tree.sync()
+        print(f"Synced {len(synced)} slash commands", flush=True)
 
 
 async def main():
     intents = discord.Intents().all()
     intents.members = True
-    bot = DiscordBot(command_prefix=commands.when_mentioned_or(PREFIX), intents=intents, case_insensitive=True)
+    # All commands are slash commands. commands.Bot still needs a prefix,
+    # so mentioning the bot is used, but no prefix commands are registered.
+    bot = DiscordBot(command_prefix=commands.when_mentioned, intents=intents, help_command=None)
 
     await utils.setup_bot(bot)
 
