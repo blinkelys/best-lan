@@ -2,70 +2,78 @@ import discord
 from discord.ext import commands
 from discord.ui import View, Select, UserSelect
 
-# --- KONFIGURASJON ---
-TRIGGER_CHANNEL_ID = 1575416554013724672  # ID-en til "Join to create"-kanalen
-CATEGORY_ID = 1574333483277353022        # ID-en til kategorien der rommene opprettes
+# Different IDs for the channel and catagory.
+TRIGGER_CHANNEL_ID = 1575416554013724672  # ID-to the "Join to create"-channel
+CATEGORY_ID = 1574333483277353022        # ID-to the category where channels are created
+OMEGA_ADMIN_ROLE_ID = 000000000000000000  # ID-to the Omega Admin role
 
-
+# This class is used to create and control the control panel in the vc.
 class ChannelControlView(View):
     def __init__(self, channel: discord.VoiceChannel, owner: discord.Member):
         super().__init__(timeout=None)
         self.channel = channel
         self.owner = owner
 
-    # 1. Personvern (Åpen / Privat)
+    # 1. Choose the privacy setting for the channel. Either open or closed.
     @discord.ui.select(
-        placeholder="Velg personvern for kanalen",
+        placeholder="Choose privacy setting",
         options=[
-            discord.SelectOption(label="Åpen (Alle kan joine)", value="open", emoji="🔓"),
-            discord.SelectOption(label="Privat (Låst for andre)", value="private", emoji="🔒"),
+            discord.SelectOption(label="Open (Everyone can join)", value="open", emoji="🔓"),
+            discord.SelectOption(label="Private (Locked for others)", value="private", emoji="🔒"),
         ]
     )
     async def privacy_select(self, interaction: discord.Interaction, select: Select):
         if interaction.user != self.owner:
-            await interaction.response.send_message("Bare eieren av kanalen kan endre dette!", ephemeral=True)
+            await interaction.response.send_message("Only the owner of the channel can change this!", ephemeral=True)
             return
 
         overwrite = self.channel.overwrites_for(interaction.guild.default_role)
         if select.values[0] == "private":
             overwrite.connect = False
             await self.channel.set_permissions(interaction.guild.default_role, overwrite=overwrite)
-            await interaction.response.send_message("Kanalen er nå satt til **Privat** 🔒.", ephemeral=True)
+            await interaction.response.send_message("The channel is now set to **Private** 🔒.", ephemeral=True)
         else:
             overwrite.connect = True
             await self.channel.set_permissions(interaction.guild.default_role, overwrite=overwrite)
-            await interaction.response.send_message("Kanalen er nå satt til **Åpen** 🔓.", ephemeral=True)
+            await interaction.response.send_message("The channel is now set to **Open** 🔓.", ephemeral=True)
 
-    # 2. Brukergrense (Limit)
+    # 2. Choose the user limit for the channel.
     @discord.ui.select(
-        placeholder="Velg person-grense",
+        placeholder="Choose user limit",
         options=[
-            discord.SelectOption(label="Ingen grense (OFF)", value="0"),
-            discord.SelectOption(label="2 brukere", value="2"),
-            discord.SelectOption(label="5 brukere", value="5"),
-            discord.SelectOption(label="10 brukere", value="10"),
+            discord.SelectOption(label="No limit (OFF)", value="0"),
+            discord.SelectOption(label="1 user", value="1"),
+            discord.SelectOption(label="2 users", value="2"),
+            discord.SelectOption(label="3 users", value="3"),
+            discord.SelectOption(label="4 users", value="4"),
+            discord.SelectOption(label="5 users", value="5"),
+            discord.SelectOption(label="6 users", value="6"),
+            discord.SelectOption(label="7 users", value="7"),
+            discord.SelectOption(label="8 users", value="8"),
+            discord.SelectOption(label="9 users", value="9"),
+            discord.SelectOption(label="10 users", value="10"),
         ]
     )
     async def limit_select(self, interaction: discord.Interaction, select: Select):
         if interaction.user != self.owner:
-            await interaction.response.send_message("Bare eieren av kanalen kan endre dette!", ephemeral=True)
+            await interaction.response.send_message("Only the owner of the channel can change this!", ephemeral=True)
             return
         
         limit = int(select.values[0])
         await self.channel.edit(user_limit=limit)
-        limit_text = str(limit) if limit > 0 else "Ubegrenset"
-        await interaction.response.send_message(f"Brukergrense satt til: **{limit_text}**", ephemeral=True)
+        limit_text = str(limit) if limit > 0 else "Unlimited"
+        await interaction.response.send_message(f"User limit set to: **{limit_text}**", ephemeral=True)
 
-    # 3. Søkbar bruker-velger for å GI TILGANG
+    # 3. Users choose who they want to allow access to join the channel.
     @discord.ui.select(
         cls=UserSelect,
-        placeholder="➕ Velg person(er) som får bli med...",
+        placeholder="➕ Choose user(s) to grant access...",
         min_values=1,
-        max_values=5
+        max_values=10
     )
     async def allow_user_select(self, interaction: discord.Interaction, select: UserSelect):
         if interaction.user != self.owner:
-            await interaction.response.send_message("Bare eieren av kanalen kan gjøre dette!", ephemeral=True)
+            await interaction.response.send_message("Only the owner of the channel can change this!", ephemeral=True)
             return
 
         added_users = []
@@ -77,24 +85,24 @@ class ChannelControlView(View):
 
         if added_users:
             await interaction.response.send_message(
-                f"✅ {', '.join(added_users)} har nå fått tilgang til å bli med i kanalen.",
+                f"✅ {', '.join(added_users)} have now been granted access to the channel.",
                 ephemeral=True
             )
         else:
-            await interaction.response.send_message("Kunne ikke endre tilgang for valgte bruker(e).", ephemeral=True)
+            await interaction.response.send_message("Could not change permissions for the selected user(s).", ephemeral=True)
 
-    # 4. Søkbar bruker-velger for å BLOKKERE / KASTE UT
+    # 4. This is for stopping specific users from joining the channel.
     @discord.ui.select(
         cls=UserSelect,
-        placeholder="🚫 Velg person(er) som skal blokkeres...",
+        placeholder="🚫 Choose user(s) to block...",
         min_values=1,
-        max_values=5
+        max_values=10
     )
     async def block_user_select(self, interaction: discord.Interaction, select: UserSelect):
         if interaction.user != self.owner:
-            await interaction.response.send_message("Bare eieren av kanalen kan gjøre dette!", ephemeral=True)
+            await interaction.response.send_message("Only the owner of the channel can change this!", ephemeral=True)
             return
-
+        
         blocked_users = []
         for target_member in select.values:
             if target_member == self.owner or target_member.bot:
@@ -106,13 +114,13 @@ class ChannelControlView(View):
 
         if blocked_users:
             await interaction.response.send_message(
-                f"🚫 {', '.join(blocked_users)} er nå blokkert fra kanalen.",
+                f"🚫 {', '.join(blocked_users)} are now blocked from the channel.",
                 ephemeral=True
             )
         else:
-            await interaction.response.send_message("Kunne ikke blokkere valgte bruker(e).", ephemeral=True)
+            await interaction.response.send_message("Could not block the selected user(s).", ephemeral=True)
 
-
+#This class is used to create the temporary voice channel when someone joins the "Join to create"-channel.
 class JoinToCreate(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
@@ -123,16 +131,21 @@ class JoinToCreate(commands.Cog):
         if after.channel and after.channel.id == TRIGGER_CHANNEL_ID:
             guild = member.guild
             category = guild.get_channel(CATEGORY_ID) if CATEGORY_ID else None
+            omega_role = guild.get_role(OMEGA_ADMIN_ROLE_ID)
 
             channel_name = f"🔊│ {member.display_name}'s rom"
 
             try:
-                # Starter STENGT for alle andre
+                # Sets permissions for the new channel.
                 overwrites = {
                     guild.default_role: discord.PermissionOverwrite(connect=False),
                     member: discord.PermissionOverwrite(connect=True, manage_channels=True, move_members=True, view_channel=True),
                     guild.me: discord.PermissionOverwrite(view_channel=True, send_messages=True, embed_links=True, connect=True, manage_channels=True, move_members=True)
                 }
+
+                # Grant Omega Admin role permission to join regardless
+                if omega_role:
+                    overwrites[omega_role] = discord.PermissionOverwrite(connect=True, view_channel=True)
                 
                 new_channel = await guild.create_voice_channel(
                     name=channel_name,
@@ -147,13 +160,15 @@ class JoinToCreate(commands.Cog):
                 await member.move_to(new_channel)
                 self.active_channels[new_channel.id] = member.id
 
+                #The text that pops up where it tells you what you can do with the channel.
                 embed = discord.Embed(
-                    title=f"Velkommen til din midlertidige kanal, {member.display_name}!",
+                    title=f"Welcome to your temporary channel, {member.display_name}!",
                     description=(
-                        f"Hei {member.mention}! Rommet ditt har startet **låst** for andre.\n\n"
-                        "• **Personvern**: Åpne rommet for alle, eller hold det privat.\n"
-                        "• **Brukergrense**: Sett maks antall personer.\n"
-                        "• **Velg personer**: Søk opp og velg opptil 5 personer om gangen for å gi tilgang eller blokkere."
+                        f"Hi {member.mention}! Your room has started **locked** for others "
+                        "(members with the **Omega Admin** role can always join).\n\n"
+                        "• **Privacy**: Open the room for everyone, or keep it private.\n"
+                        "• **User Limit**: Set the maximum number of people.\n"
+                        "• **Select Users**: Search and select up to 10 users at a time to grant access or block."
                     ),
                     color=discord.Color.blue()
                 )
@@ -162,10 +177,10 @@ class JoinToCreate(commands.Cog):
                 try:
                     await new_channel.send(content=f"{member.mention}", embed=embed, view=view)
                 except Exception as e:
-                    print(f"Kunne ikke sende kontrollpanel: {e}")
+                    print(f"Could not send control panel: {e}")
 
             except Exception as e:
-                print(f"Feil ved opprettelse av talekanal: {e}")
+                print(f"Error creating voice channel: {e}")
 
         if before.channel and before.channel.id in self.active_channels:
             if len(before.channel.members) == 0:
