@@ -23,10 +23,15 @@ def register_update_command(bot):
 
         for extension in extensions:
             try:
-                await bot.reload_extension(extension)
+                synced = await bot.tree.sync()
+                results.append(f"🔄 Synced {len(synced)} slash commands")
             except Exception as error:
-                print(f"Failed to reload {extension}: {type(error).__name__}: {error}")
-                results.append(f"❌ {extension}: reload failed (see bot console)")
+                results.append(f"❌ Slash command sync failed: {error}")
+
+            await ctx.send(
+                "\n".join(results),
+                ephemeral=ctx.interaction is not None
+            )
             else:
                 results.append(f"✅ {extension}: reloaded")
 
