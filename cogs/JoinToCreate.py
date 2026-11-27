@@ -171,7 +171,7 @@ class JoinToCreate(commands.Cog):
             if len(before.channel.members) == 0:
                 try:
                     await before.channel.delete(reason="Empty temporary voice channel.")
-                except discord.Exception:
+                except discord.HTTPException:
                     pass
                 finally:
                     self.active_channels.pop(before.channel.id, None)

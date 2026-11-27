@@ -21,22 +21,36 @@ def register_update_command(bot):
         extensions = sorted(name for name in bot.extensions if name.startswith("cogs."))
         results = []
 
+        # Load any new cogs that were added since startup, reload the rest.
+        for extension in await get_cogs():
+            if extension not in extensions:
+                extensions.append(extension)
+
         for extension in extensions:
             try:
-                synced = await bot.tree.sync()
-                results.append(f"🔄 Synced {len(synced)} slash commands")
+                if extension in bot.extensions:
+                    await bot.reload_extension(extension)
+                else:
+                    await bot.load_extension(extension)
+            except commands.ExtensionNotFound:
+                # Cog file was removed or renamed.
+                if extension in bot.extensions:
+                    await bot.unload_extension(extension)
+                results.append(f"🗑️ {extension}: unloaded (file not found)")
             except Exception as error:
-                results.append(f"❌ Slash command sync failed: {error}")
-
-            await ctx.send(
-                "\n".join(results),
-                ephemeral=ctx.interaction is not None
-            )
+                print(f"Failed to reload {extension}: {type(error).__name__}: {error}")
+                results.append(f"❌ {extension}: reload failed (see bot console)")
             else:
                 results.append(f"✅ {extension}: reloaded")
 
         if not results:
             results.append("No loaded cogs to reload.")
+
+        try:
+            synced = await bot.tree.sync()
+            results.append(f"🔄 Synced {len(synced)} slash commands")
+        except Exception as error:
+            results.append(f"❌ Slash command sync failed: {error}")
 
         await ctx.send("\n".join(results), ephemeral=ctx.interaction is not None)
 
