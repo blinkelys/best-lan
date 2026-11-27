@@ -5,7 +5,7 @@ from discord.ui import View, Select, UserSelect
 # Different IDs for the channel and catagory.
 TRIGGER_CHANNEL_ID = 1575416554013724672  # ID-to the "Join to create"-channel
 CATEGORY_ID = 1574333483277353022        # ID-to the category where channels are created
-OMEGA_ADMIN_ROLE_ID = 000000000000000000  # ID-to the Omega Admin role
+OMEGA_ADMIN_ROLE_ID = 1574333666140753970  # ID-to the Omega Admin role
 
 # This class is used to create and control the control panel in the vc.
 class ChannelControlView(View):
