@@ -2,7 +2,7 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
-class EmbedCommands(commands.Cog):
+class EmbedCog(commands.Cog):
     def __init__(self, bot: commands.Bot):
         self.bot = bot
 
@@ -55,5 +55,5 @@ class EmbedCommands(commands.Cog):
         await interaction.response.send_message(embed=embed)
 
 
-async def setup(bot: commands.Bot):
-    await bot.add_cog(EmbedCommands(bot))
+async def setup(bot):
+    await bot.add_cog(EmbedCog(bot))
