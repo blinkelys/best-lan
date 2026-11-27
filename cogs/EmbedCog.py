@@ -1,6 +1,8 @@
+
 import discord
 from discord import app_commands
 from discord.ext import commands
+
 
 class EmbedCog(commands.Cog):
     def __init__(self, bot: commands.Bot):
@@ -11,6 +13,7 @@ class EmbedCog(commands.Cog):
         description="Create a custom Discord embed"
     )
     @app_commands.describe(
+        channel="Channel to send the embed to",
         title="Embed title",
         description="Embed description",
         color="Hex color (e.g. #D6A84B)",
@@ -21,6 +24,7 @@ class EmbedCog(commands.Cog):
     async def embed(
         self,
         interaction: discord.Interaction,
+        channel: discord.TextChannel,
         title: str,
         description: str,
         color: str = "#5865F2",
@@ -52,7 +56,17 @@ class EmbedCog(commands.Cog):
         if thumbnail:
             embed.set_thumbnail(url=thumbnail)
 
-        await interaction.response.send_message(embed=embed)
+        try:
+            await channel.send(embed=embed)
+            await interaction.response.send_message(
+                f"Embed successfully sent to {channel.mention}.",
+                ephemeral=True
+            )
+        except discord.Forbidden:
+            await interaction.response.send_message(
+                "I don't have permission to send messages or embeds in that channel.",
+                ephemeral=True
+            )
 
 
 async def setup(bot):
