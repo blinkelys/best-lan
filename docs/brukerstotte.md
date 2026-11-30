@@ -10,10 +10,10 @@
 
 | Kanal/kategori | Formål | Hvem kan lese? | Hvem kan skrive? |
 |---|---|---|---|
-| [Velkomst] | Hjelpe nye medlemmer i gang | [Fyll ut] | [Fyll ut] |
-| [Regler] | Felles regler | [Fyll ut] | [Fyll ut] |
-| [Hjelp] | Brukerstøtte | [Fyll ut] | [Fyll ut] |
-| [Temakanal] | [Fyll ut] | [Fyll ut] | [Fyll ut] |
+| [Info] | Hjelpe nye medlemmer i gang | Alle medlemer | admins |
+| [Rules] | Felles regler | Alle medlemer | admins |
+| [Tickets] | Brukerstøtte | Alle medlemer | Alle medlemer kan oprette tickets og admins kan svare |
+| (Admin-general) | Admins kan snakke sammen | Admins og Teacher | Admins og Teacher |
 
 Hvorfor passer strukturen målgruppen? [Fyll ut]
 
@@ -21,10 +21,10 @@ Hvorfor passer strukturen målgruppen? [Fyll ut]
 
 | Rolle | Ansvar | Nødvendige tillatelser | Begrensninger |
 |---|---|---|---|
-| Medlem | Delta i communityet | [Fyll ut] | Ingen administrativ driftstilgang |
-| Moderator | Følge opp regler | [Fyll ut] | Bare nødvendige tillatelser |
-| Driftsansvarlig | Vedlikeholde tjenesten | [Fyll ut] | Tilgang gis eksplisitt |
-| Bot | Utføre avtalte funksjoner | [Fyll ut] | Ikke administrator som standard |
+| Medlem | Delta i communityet | [Skrive meldeinger og komunisere i de forskjellige kanalene] | Kan ikke styre noen deler av serveren som å redigere kanaler eller moderere andre medlemer |
+| Admin | Følge opp regler | [Fyll ut] | Bare nødvendige tillatelser |
+| Teacher | Er her for å se og teste serveren | [Fyll ut] | Tilgang gis eksplisitt |
+| mor | Utføre avtalte funksjoner | Sende meldinger og redigere kanaler. | Får ikke moderere medlemer |
 
 Dokumenter og begrunn eventuelle privilegerte intents. Rettigheter skal testes med en vanlig medlemskonto, ikke bare en administrator.
 
@@ -33,19 +33,21 @@ Dokumenter og begrunn eventuelle privilegerte intents. Rettigheter skal testes m
 ### Velkommen
 
 [Skriv en kort velkomsttekst til brukerne: hva serveren er for, og hva de kan gjøre her.]
+[Meldingen er i serveren]
 
 ### Kom i gang
 
-1. Les velkomstinformasjonen i [kanal].
-2. Les reglene i [kanal].
-3. Velg eventuelle roller gjennom [fremgangsmåte].
+1. Les velkomstinformasjonen i [lan-info og announcments].
+2. Les reglene i [rules].
+3. Velg eventuelle roller gjennom [Channels and roles].
 4. Bruk relevante kanaler og botkommandoer.
-5. Be om hjelp i [kanal eller ticket-system].
+5. Be om hjelp i [tickets].
 
 ### Kommandoer
 
 | Kommando | Hva gjør den? | Eksempel | Tilgang |
 |---|---|---|---|
+| [/embed] | [Får boten til å sende en melding på en egen måte] | [Se reglene i Rules] | [Bare admins kan bruke den] |
 | [Kommando] | [Beskrivelse] | [Eksempel] | [Hvem kan bruke den?] |
 
 Ta bare med kommandoer som faktisk finnes. Administrative kommandoer skal merkes tydelig.
@@ -54,15 +56,15 @@ Ta bare med kommandoer som faktisk finnes. Administrative kommandoer skal merkes
 
 ### Boten svarer ikke. Hva gjør jeg?
 
-Kontroller at kommando og kanal er riktige. Hvis problemet fortsetter, meld fra i [hjelpekanal] med tidspunkt, kommando og hva som skjedde. Ikke send token eller andre hemmeligheter.
+Kontroller at kommando og kanal er riktige. Hvis problemet fortsetter, meld fra i [tickets] med tidspunkt, kommando og hva som skjedde. Ikke send token eller andre hemmeligheter.
 
 ### Jeg mangler tilgang. Hva gjør jeg?
 
-Noen kanaler og kommandoer er begrenset til bestemte roller. Kontakt [ansvarlig/kanal] dersom du mener tilgangen er feil.
+Noen kanaler og kommandoer er begrenset til bestemte roller. Kontakt [admins] dersom du mener tilgangen er feil.
 
 ### Hvordan melder jeg en feil eller et regelbrudd?
 
-Bruk [kanal eller privat kontakt]. Ikke publiser sensitive opplysninger om hendelsen i en åpen kanal.
+Bruk tickets eller privat kontakt. Ikke publiser sensitive opplysninger om hendelsen i en åpen kanal.
 
 ### [Spørsmål fra egen brukertest]
 
@@ -77,8 +79,8 @@ Bruk [kanal eller privat kontakt]. Ikke publiser sensitive opplysninger om hende
 5. Be brukeren kontrollere løsningen.
 6. Avslutt saken og oppdater FAQ ved behov.
 
-- Ansvarlig: [Fyll ut]
-- Forventet svartid i undervisningstiden: [Fyll ut]
+- Ansvarlig: [Painsalottle / Raiden]
+- Forventet svartid i undervisningstiden: [1 dag]
 
 | Sak-ID | Problem, anonymisert | Tiltak | Resultat |
 |---|---|---|---|
