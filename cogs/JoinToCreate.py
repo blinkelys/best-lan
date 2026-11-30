@@ -22,6 +22,7 @@ class ChannelControlView(View):
             discord.SelectOption(label="Private (Locked for others)", value="private", emoji="🔒"),
         ]
     )
+    #This function is used to change the privacy setting of the channel.
     async def privacy_select(self, interaction: discord.Interaction, select: Select):
         if interaction.user != self.owner:
             await interaction.response.send_message("Only the owner of the channel can change this!", ephemeral=True)
