@@ -4,11 +4,11 @@ Fyll ut før dere begynner å bygge løsningen. Oppdater planen når dere endrer
 
 ## 1. Tema og målgruppe
 
-- **Tema:** [Fyll ut]
-- **Målgruppe:** [Hvem skal bruke serveren?]
-- **Behov:** [Hva trenger målgruppen hjelp til?]
-- **Formål:** [Hva skal tjenesten oppnå?]
-- **Avgrensning:** [Hva skal dere ikke lage?]
+- **Tema:** [Discord server for LAN.]
+- **Målgruppe:** [De som er interreserte i LAN, sosialisering og video spill.]
+- **Behov:** [Folk kan trenge hjelp med å hva de skal ta med seg på LAN, finne folk å sosialisere med, info over hva de burde ta med på LAN og teknisk hjelp skulle de ikke vite hvordan man f.eks oppdatere drivere.]
+- **Formål:** [Lag det beste LAN-et mulig og skape nye vennskap mellom individer med lignende interresser.]
+- **Avgrensning:** [Et miljø over folk blir trakkasert, mobbet eller utestengt.]
 
 ## 2. Planlagte botfunksjoner
 
@@ -16,7 +16,7 @@ Prioriter én nyttig funksjon før dere utvider løsningen.
 
 | Funksjon | Behov den løser | Prioritet | Hvordan testes den? |
 |---|---|---|---|
-| [Fyll ut] | [Fyll ut] | [Må / bør / kan] | [Fyll ut] |
+| [Tillater midlertidlige VC-er å bli lagd.] | [Midlertidlige VC-er lar så mange som vil lage nye VC-er som slettes når de blir tomme.] | [Må kunne lage nye VC-er ved å joine "Join to Create" vc-en, og skal slette tomme VC-er laget på denne måten.] | [Ved å joine "Join to Create", se at den lager en ny VC som andre kan bli med i, og se at det slette når tømt.] |
 
 ## 3. Arbeidsfordeling
 
