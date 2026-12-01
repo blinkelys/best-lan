@@ -11,7 +11,7 @@ class WelcomeMessage(commands.Cog):
     async def on_member_Join(self, member: discord.Member):
         channel = self.bot.get_channel(1577237690108354581)
 
-    await.channel.send(
+    await channel.send(
         f"Welcome {member.mention}! Ready for the BEST LAN?!"
     )
 
