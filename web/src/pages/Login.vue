@@ -23,7 +23,11 @@ const handleLogin = async () => {
       password: password.value,
     })
 
-    await router.push('/dashboard')
+    const redirect = router.currentRoute.value.query.redirect
+
+    await router.push(
+        typeof redirect === 'string' ? redirect : '/dashboard'
+    )
   } catch (err: any) {
     error.value =
       err.response?.data?.message ||
