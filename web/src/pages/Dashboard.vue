@@ -6,13 +6,11 @@ const activePage = ref('Overview')
 
 const navigation = [
   { name: 'Overview', icon: '◫' },
-  { name: 'Servers', icon: '▤' },
   { name: 'Commands', icon: '⌘' },
   { name: 'Configuration', icon: '⚙' },
 ]
 
 const stats = [
-  { label: 'Servers', value: '24', change: '+3 this month' },
   { label: 'Users', value: '12,480', change: '+8.2% this month' },
   { label: 'Commands used', value: '8,291', change: '+12.4% this month' },
   { label: 'Uptime', value: '99.9%', change: 'Last 30 days' },
@@ -23,12 +21,6 @@ const activity = [
   { event: 'Command executed', detail: '/help · BEST LAN Community', time: '8 minutes ago' },
   { event: 'Configuration updated', detail: 'Welcome message changed', time: '24 minutes ago' },
   { event: 'Bot joined a server', detail: 'Gaming Community', time: '1 hour ago' },
-]
-
-const servers = [
-  { name: 'BEST LAN Community', members: '1,284', status: 'Online' },
-  { name: 'Gaming Community', members: '856', status: 'Online' },
-  { name: 'Development Hub', members: '342', status: 'Online' },
 ]
 </script>
 
@@ -95,19 +87,6 @@ const servers = [
               {{ item.name }}
             </button>
           </nav>
-
-          <div class="mt-8 rounded-xl bg-yellow-50 p-4">
-            <p class="text-sm font-bold text-black">Need help?</p>
-            <p class="mt-1 text-xs leading-relaxed text-gray-500">
-              Check our documentation for setup and configuration.
-            </p>
-            <a
-              href="#"
-              class="mt-3 inline-block text-xs font-bold text-black underline"
-            >
-              Documentation →
-            </a>
-          </div>
         </aside>
 
         <!-- Main content -->
@@ -127,12 +106,6 @@ const servers = [
                   Here's what's happening with your bot.
                 </p>
               </div>
-
-              <button
-                class="rounded-lg bg-yellow-400 px-5 py-3 text-sm font-bold text-black transition hover:bg-yellow-500"
-              >
-                + Add server
-              </button>
             </div>
           </div>
 
@@ -155,51 +128,8 @@ const servers = [
             </div>
           </div>
 
-          <!-- Servers and activity -->
+          <!-- Activity -->
           <div class="grid grid-cols-1 gap-6 xl:grid-cols-2">
-
-            <!-- Servers -->
-            <div class="rounded-2xl bg-white p-6 shadow-sm">
-              <div class="mb-6 flex items-center justify-between">
-                <div>
-                  <h3 class="text-lg font-bold text-black">Connected servers</h3>
-                  <p class="mt-1 text-sm text-gray-400">
-                    Servers using your bot
-                  </p>
-                </div>
-                <button class="text-sm font-bold text-black hover:text-yellow-600">
-                  View all →
-                </button>
-              </div>
-
-              <div class="space-y-4">
-                <div
-                  v-for="server in servers"
-                  :key="server.name"
-                  class="flex items-center justify-between gap-3 border-b border-gray-100 pb-4 last:border-0 last:pb-0"
-                >
-                  <div class="flex min-w-0 items-center gap-3">
-                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-yellow-100 font-bold text-black">
-                      {{ server.name.charAt(0) }}
-                    </div>
-                    <div class="min-w-0">
-                      <p class="truncate text-sm font-bold text-black">
-                        {{ server.name }}
-                      </p>
-                      <p class="text-xs text-gray-400">
-                        {{ server.members }} members
-                      </p>
-                    </div>
-                  </div>
-
-                  <span class="flex shrink-0 items-center gap-1.5 text-xs font-semibold text-green-600">
-                    <span class="h-2 w-2 rounded-full bg-green-500"></span>
-                    {{ server.status }}
-                  </span>
-                </div>
-              </div>
-            </div>
-
             <!-- Activity -->
             <div class="rounded-2xl bg-white p-6 shadow-sm">
               <div class="mb-6">
@@ -231,12 +161,6 @@ const servers = [
               </div>
             </div>
           </div>
-
-          <!-- Footer -->
-          <footer class="py-3 text-center text-xs font-medium text-black/50">
-            Best Bot Dashboard · All systems operational
-          </footer>
-
         </section>
       </div>
     </div>
