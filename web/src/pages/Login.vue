@@ -4,7 +4,6 @@ import { ref } from 'vue'
 
 const username = ref('')
 const password = ref('')
-const rememberMe = ref(false)
 
 const handleLogin = () => {
   console.log('Login:', {
