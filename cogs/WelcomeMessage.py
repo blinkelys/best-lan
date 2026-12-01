@@ -8,7 +8,7 @@ class WelcomeMessage(commands.Cog):
         self.bot = bot
 
     @commands.Cog.listener()
-    async def on_member_Join(self, member: discord.Member):
+    async def on_member_join(self, member: discord.Member):
         channel = self.bot.get_channel(1577237690108354581)
 
         await channel.send(
