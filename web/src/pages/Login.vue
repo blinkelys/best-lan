@@ -73,25 +73,6 @@ const handleLogin = () => {
             />
           </div>
 
-          <!-- Remember me -->
-          <div class="flex items-center justify-between">
-            <label class="flex items-center gap-2 text-sm text-gray-600">
-              <input
-                v-model="rememberMe"
-                type="checkbox"
-                class="h-4 w-4 rounded border-gray-300 accent-yellow-500"
-              />
-              Remember me
-            </label>
-
-            <a
-              href="/forgot-password"
-              class="text-sm font-semibold text-black hover:text-yellow-600 transition"
-            >
-              Forgot password?
-            </a>
-          </div>
-
           <!-- Submit -->
           <button
             type="submit"
@@ -100,25 +81,7 @@ const handleLogin = () => {
             Sign in
           </button>
         </form>
-
-        <!-- Footer -->
-        <div class="mt-8 border-t border-gray-100 pt-6 text-center">
-          <p class="text-sm text-gray-500">
-            Don't have an account?
-            <a
-              href="/register"
-              class="font-bold text-black hover:text-yellow-600 transition"
-            >
-              Create account
-            </a>
-          </p>
-        </div>
       </div>
-
-      <!-- Bottom text -->
-      <p class="mt-6 text-center text-xs font-medium text-black/50">
-        © {{ new Date().getFullYear() }} All rights reserved.
-      </p>
     </div>
   </main>
 </template>
