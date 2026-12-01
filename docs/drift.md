@@ -1,60 +1,51 @@
 # Drift og sikkerhet
 
-Beskriv det faktiske oppsettet. En annen gruppe skal kunne følge dokumentasjonen uten å måtte få alle stegene forklart muntlig. Bruk kommandoer, konfigurasjon og begrunnelser; skjermbilder alene er ikke nok.
-
 ## 1. Server og kjøremiljø
 
-| Felt | Verdi |
-|---|---|
-| Ubuntu-versjon | [Fyll ut] |
-| Hostname | [Fyll ut] |
-| Python-versjon | [Fyll ut] |
-| Linux-bruker for boten | [For eksempel discordbot] |
-| Repositorymappe | [For eksempel /opt/discordbot] |
-| Virtuelt Python-miljø | [For eksempel /opt/discordbot/.venv] |
-| Startfil | [For eksempel bot.py] |
-| Tjenestenavn | [For eksempel discordbot.service] |
+| Ubuntu-versjon | 26.04.1 LTS |
+| Hostname | mor |
+| Python-versjon | 3.14.4 |
+| Linux-bruker for boten | discord |
+| Repositorymappe | /opt/best-lan |
+| Virtuelt Python-miljø | For eksempel /opt/best-lan/.venv |
+| Startfil | bot.py |
+| Tjenestenavn | discordbot.service |
 
-Nettverksinformasjon skal håndteres etter skolens regler. Ikke publiser intern informasjon eller tilgangsdetaljer åpent.
 
 ## 2. Installasjon og konfigurasjon
 
-Dokumenter kommandoene i riktig rekkefølge og hva dere kontrollerte etterpå.
-
 | Steg | Kommando eller endring | Hvorfor? | Kontroll av resultat |
 |---|---|---|---|
-| Ubuntu-installasjon | [Fyll ut] | [Fyll ut] | [Fyll ut] |
-| SSH fra Mac | [Fyll ut] | Fjernadministrasjon | [Fyll ut] |
-| Egen botbruker | [Fyll ut] | Unngå kjøring som root | [Fyll ut] |
-| Tilgang til privat GitHub-repository | [Fyll ut uten privat nøkkel] | [Fyll ut] | [Fyll ut] |
+| Ubuntu-installasjon | Åpnet opp bios på laptop og endret boot order til å prioritere USB. Bootet inn i ubuntu installer fra usb. Følgte installasjons prosessen. Fikk error som løste seg ved restart av installatøren. Satte felt for hostname basert på gruppe info. Fullførte installasjon og fjernet usb pinnen. Startet opp serveren. |
+| SSH fra Mac | Prøvde først å bruke standard ssh via openSSH, men grunnet nettverks infastrukturen på bygget ble dette uødvendig tungvindt, i og med at wifi og ethernet er på forskjellige subnet (og sikkert vlan også). Derfor brukte jeg en alternativ løsning som heter tailscale. Dette lar meg registrere enheten og administrere over ssh på åpent nett, ikke over port 22. |
+| Egen botbruker | Opprettet først discordbot bruker, men glemte å registrere rettigheter, så laget heller en ny bruker som heter "discord", gav den sudo til actions og andre rettigheter den trengte. |
+| Tilgang til privat GitHub-repository | Opprettet en egen ssh nøkkel til server brukeren "discordbot" som bruker av github actions og manuelt til å klone / oppdatere direkte fra github via local runner for ci/cd action. |
 | Kloning og virtuelt miljø | [Fyll ut] | [Fyll ut] | [Fyll ut] |
-| Avhengigheter | [Fyll ut] | Pakker fra requirements.txt | [Fyll ut] |
-| systemd-tjeneste | [Henvis til tjenestefilen] | Automatisk oppstart og restart | [Fyll ut] |
+| Avhengigheter | Henter ut pakker fra requirements.txt og oppdaterer automatisk via action. Dette gjør at vi så og si ikke trenger å være inni serveren lengere. |
+| systemd-tjeneste | Opprettet ´discordbot.service´ og ´actions.runner.blinkelys-best-lan.mor.service´. Discord bot servicen er ansvarlig for å restarte botten automatisk om den kræsjer og starte den ved system boot. Den gjør også andre mindre util oppgaver for å sikre helsen til botten. Actions runner servicen er ansvarlig for å starte github runner tjensten som kjører ci/cd action workflowen. Den henter ned oppdateringer ved endringer til main branch, tester og deployer oppdatert version av botten. |
 
 ## 3. Token og tilgang
 
-- Token-variabel: [For eksempel DISCORD_TOKEN]
-- Hvor token konfigureres: [Filsti eller mekanisme, ikke tokenet]
-- Filens eierskap og rettigheter: [Fyll ut]
-- GitHub-tilgang: [For eksempel read-only deploy key]
-- Administrative Discord-kommandoer: [Hvordan autoriseres brukere?]
+- Token-variabel: DISCORD_TOKEN
+- Hvor token konfigureres: i .env via dotenv pakken for python.
+- Filens eierskap og rettigheter: eies av discord brukeren på ubuntu serveren.
+- GitHub-tilgang: ka ma det?
+- Administrative Discord-kommandoer: gjennom github???? idfk
 
 Tilgang til oppdatering skal gis eksplisitt, for eksempel via kontrollerte bruker-ID-er eller rolle-ID-er. Ikke bruk visningsnavn som autorisasjon. Dersom `commands.is_owner()` brukes, er botens eier ikke nødvendigvis Discord-serverens administrator.
 
 ### Sikkerhetssjekk
 
-- [ ] Token, `.env` og private nøkler er utelatt fra Git.
-- [ ] Boten kjører som egen Linux-bruker, ikke root.
-- [ ] GitHub deploy key har bare lesetilgang, hvis denne modellen brukes.
-- [ ] Administrative kommandoer har eksplisitt tilgangskontroll.
-- [ ] Ingen vilkårlige shellkommandoer kan sendes fra Discord.
-- [ ] Logger og skjermbilder er kontrollert for hemmeligheter.
+- [ x ] Token, `.env` og private nøkler er utelatt fra Git.
+- [ x ] Boten kjører som egen Linux-bruker, ikke root.
+- [ ] GitHub deploy key har bare lesetilgang, hvis denne modellen brukes. - Brukes ikke (vi bruker actions)
+- [ ] Administrative kommandoer har eksplisitt tilgangskontroll. - Oliver eller raiden??
+- [ ] Ingen vilkårlige shellkommandoer kan sendes fra Discord. - Ingen shell kommandoer skal sendes fra discord???
+- [ ] Logger og skjermbilder er kontrollert for hemmeligheter. - fuck you mean?
 
 Ved lekkasje: varsle lærer, tilbakekall eller erstatt hemmeligheten og oppdater serveren. Det er ikke nok å slette filen fra GitHub.
 
 ## 4. Daglig drift og feilsøking
-
-Tilpass tjenestenavnet i eksemplene:
 
 ```bash
 sudo systemctl status discordbot.service
@@ -77,10 +68,10 @@ top
 
 ## 5. CI og oppdatering
 
-- Workflow-fil: [For eksempel .github/workflows/ci.yml]
-- Driftsgren: [For eksempel main]
-- Hvordan sikrer vi at CI er godkjent før utrulling? [Fyll ut]
-- Hvordan startes oppdateringen? [SSH / autorisert Discord-kommando / separat tjeneste]
+- Workflow-fil: .github/workflows/ci.yml kjører github actions runner på lokal runner hos serveren. Discord-log kjører en cloud hosted runner som skriver log på commits til main fra github for å holde admins oppdatert på endringene.
+- Driftsgren: runner av main, merger alt inn fra andre branches.
+- Hvordan sikrer vi at CI er godkjent før utrulling? Kjører flere test funksjoner bygd inn i python for å sikre syntax og at prosjektet bygger sikkelig før det blir deployet til serveren.
+- Hvordan startes oppdateringen? Oppdateringen starter ved pull på github main branch (remote main), og kjører en lokal github actions runner som tester og deployer koden automatisk.
 
 Rutine:
 
@@ -120,7 +111,21 @@ GitHub versjonskontrollerer koden, men tar ikke automatisk backup av lokale data
 
 ## 7. Laptop og vedlikehold
 
-- Strøm og lokk-lukking: [Oppsett og test]
-- Hvilemodus: [Oppsett og test]
+- Strøm og lokk-lukking: Laptop er "installert" i distro racket hos gaming rommet, hvor vi har direkte ethernet og strøm tilgang for å sikre kontinulerilig drift. Fant ut via ubuntu dokumentasjon at man kunne sette Lid Behaviour og power button behaviour i `/etc/systemd/logind.conf`. Der konfigurerte jeg følgende flagg:
+HandlePowerKey=ignore
+HandlePowerKeyLongPress=ignore
+HandleRebootKey=ignore
+HandleRebootKeyLongPress=ignore
+HandleSuspendKey=ignore
+HandleSuspendKeyLongPress=ignore
+HandleHibernateKey=ignore
+HandleHibernateKeyLongPress=ignore
+HandleLidSwitch=ignore
+HandleLidSwitchExternalPower=ignore
+HandleLidSwitchDocked=ignore
+IdleAction=ignore
+
+I tilegg skrudde jeg av følgende tjenester: sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target
+- Hvilemodus: Sikrett ved flag over at knappen ikke skulle påvirke system status. Siden serveren kjører ubuntu server, går den ikke inn i hvilemodus ved standard konfigurasjon.
 - Sikkerhetsoppdateringer: [Rutine og ansvar]
-- Ved avslutning av prosjektet: [Overlevering, sletting av lokale data og tilbakekalling av tilgang]
+- Ved avslutning av prosjektet: overlevering av prosjektet skjer over github, og evt fysisk overlevering av laptop med notat om innlogging. Sletting av data går som følgende: wipe ubuntu med ny ubuntu install, slett discord server, slett discord dev team. Dette forsikrer att all dataen blir fjernet permanent.
