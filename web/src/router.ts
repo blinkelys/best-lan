@@ -4,7 +4,7 @@ import type { RouteRecordRaw } from 'vue-router'
 
 import api from './api'
 
-import Login from "./pages/login.vue"
+import Login from "./pages/Login.vue"
 import Dashboard from './pages/Dashboard.vue'
 import Config from './pages/Config.vue'
 import Commands from './pages/Commands.vue'
