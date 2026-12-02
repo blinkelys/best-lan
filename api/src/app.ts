@@ -44,20 +44,33 @@ app.use(express.json());
 app.set("trust proxy", Number(process.env.TRUST_PROXY_HOPS ?? 1));
 
 // Session config
+const SESSION_SECRET = process.env.SESSION_SECRET;
+if (!SESSION_SECRET || SESSION_SECRET.length < 32 || SESSION_SECRET.startsWith("replace_with")) {
+  throw new Error("SESSION_SECRET must be set to a random string of at least 32 characters");
+}
+
+const SESSION_TTL_MS = 8 * 60 * 60 * 1000; // 8 hours
+
 app.use(
   session({
     name: "sid",
-    secret: process.env.SESSION_SECRET!,
+    secret: SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
+    // Extend the session on activity; idle sessions expire after the TTL.
+    rolling: true,
     store: MongoStore.create({
       mongoUrl: mongoUri,
       collectionName: "sessions",
+      ttl: SESSION_TTL_MS / 1000,
     }),
     cookie: {
       httpOnly: true,
-      sameSite: "lax",
+      // The panel and API share an origin, so strict blocks CSRF without
+      // breaking anything.
+      sameSite: "strict",
       secure: process.env.NODE_ENV === "production",
+      maxAge: SESSION_TTL_MS,
     },
   }),
 );
