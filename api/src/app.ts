@@ -64,7 +64,9 @@ app.use(
 connectDB();
 
 import authRoutes from './routes/auth'
+import botRoutes from './routes/bot'
 app.use('/api/auth', authRoutes)
+app.use('/api/bot', botRoutes)
 
 // Start the server
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
