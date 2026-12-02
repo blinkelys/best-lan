@@ -17,9 +17,13 @@ WORKDIR /app
 COPY --from=builder /app/package*.json ./
 
 # Only production deps in runtime image
-RUN npm install --only=production
+ENV NODE_ENV=production
+RUN npm install --omit=dev
 
 COPY --from=builder /app/dist ./dist
+
+# Don't run the API as root
+USER node
 
 EXPOSE 5000
 
