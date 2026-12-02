@@ -25,9 +25,17 @@ const handleLogin = async () => {
 
     const redirect = router.currentRoute.value.query.redirect
 
-    await router.push(
-        typeof redirect === 'string' ? redirect : '/dashboard'
-    )
+    // Only follow same-site paths. Blocks "//evil.com", "/\\evil.com" and
+    // absolute URLs being used as an open redirect after login.
+    const safeRedirect =
+      typeof redirect === 'string' &&
+      redirect.startsWith('/') &&
+      !redirect.startsWith('//') &&
+      !redirect.includes('\\')
+        ? redirect
+        : '/dashboard'
+
+    await router.push(safeRedirect)
   } catch (err: any) {
     error.value =
       err.response?.data?.message ||
