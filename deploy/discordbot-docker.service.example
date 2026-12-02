@@ -28,10 +28,13 @@ Environment=BOT_UID=1002
 Environment=BOT_GID=1002
 # Deploy key used by /update for git pull (mounted read-only).
 Environment=BOT_SSH_DIR=/home/discord/.ssh
-# Publish the panel only on the Tailscale IP. Tailscale encrypts the
-# traffic, so the cookie can be sent over plain http there.
+# The panel is public at https://bestlan.blinkelys.com via the cloudflared
+# container. Also published on the Tailscale IP, but login only works over
+# HTTPS because the session cookie is Secure.
 Environment=WEB_BIND=100.115.147.13
-Environment=COOKIE_SECURE=false
+# cloudflared + nginx in front of the API, so the real client IP is read
+# correctly for login rate limiting.
+Environment=TRUST_PROXY_HOPS=2
 
 ExecStartPre=/usr/bin/docker compose build --pull
 ExecStart=/usr/bin/docker compose up --remove-orphans
