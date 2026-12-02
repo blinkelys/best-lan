@@ -2,10 +2,10 @@ import discord
 from discord.ext import commands
 from discord.ui import View, Select, UserSelect
 
-# Different IDs for the channel and catagory.
-TRIGGER_CHANNEL_ID = 1575416554013724672  # ID-to the "Join to create"-channel
-CATEGORY_ID = 1574333483277353022        # ID-to the category where channels are created
-OMEGA_ADMIN_ROLE_ID = 1574333666140753970  # ID-to the Omega Admin role
+import bot_config
+
+# The IDs for the "Join to create"-channel, the category where channels are
+# created and the Omega Admin role are set from the admin panel (see bot_config.py).
 
 # This class is used to create and control the control panel in the vc.
 class ChannelControlView(View):
@@ -129,10 +129,20 @@ class JoinToCreate(commands.Cog):
 
     @commands.Cog.listener()
     async def on_voice_state_update(self, member: discord.Member, before: discord.VoiceState, after: discord.VoiceState):
-        if after.channel and after.channel.id == TRIGGER_CHANNEL_ID:
+        config = bot_config.get_config()
+        trigger_channel_id = bot_config.get_id("jtc_trigger_channel_id")
+        category_id = bot_config.get_id("jtc_category_id")
+        admin_role_id = bot_config.get_id("jtc_admin_role_id")
+
+        if (
+            config["jtc_enabled"]
+            and trigger_channel_id
+            and after.channel
+            and after.channel.id == trigger_channel_id
+        ):
             guild = member.guild
-            category = guild.get_channel(CATEGORY_ID) if CATEGORY_ID else None
-            omega_role = guild.get_role(OMEGA_ADMIN_ROLE_ID)
+            category = guild.get_channel(category_id) if category_id else None
+            omega_role = guild.get_role(admin_role_id) if admin_role_id else None
 
             channel_name = f"🔊│ {member.display_name}'s rom"
 
