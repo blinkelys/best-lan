@@ -1,8 +1,9 @@
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import api from '../api'
+import type { BotStatus } from '../types'
 
 const route = useRoute()
 const router = useRouter()
@@ -14,7 +15,49 @@ const navigation = [
   { name: 'Overview', icon: '◫', path: '/dashboard' },
   { name: 'Commands', icon: '⌘', path: '/commands' },
   { name: 'Configuration', icon: '⚙', path: '/config' },
+  { name: 'Users', icon: '☺', path: '/users' },
 ]
+
+const username = ref('')
+const botStatus = ref<BotStatus | null>(null)
+const botReachable = ref(true)
+let statusTimer: ReturnType<typeof setInterval> | undefined
+
+const loadStatus = async () => {
+  try {
+    const { data } = await api.get<BotStatus>('/bot/status')
+    botStatus.value = data
+    botReachable.value = true
+  } catch {
+    botReachable.value = false
+  }
+}
+
+const botLabel = computed(() => {
+  if (!botReachable.value) return 'Bot Offline'
+  if (!botStatus.value) return 'Checking...'
+  return botStatus.value.online ? 'Bot Online' : 'Bot Starting'
+})
+
+const botDotClass = computed(() => {
+  if (!botReachable.value) return 'bg-red-500'
+  if (!botStatus.value?.online) return 'bg-gray-400'
+  return 'bg-green-500'
+})
+
+onMounted(async () => {
+  loadStatus()
+  statusTimer = setInterval(loadStatus, 30_000)
+
+  try {
+    const { data } = await api.get('/auth/me')
+    username.value = data.user?.username ?? ''
+  } catch {
+    // Router guard handles unauthenticated users.
+  }
+})
+
+onUnmounted(() => clearInterval(statusTimer))
 
 const activePage = computed(() => {
   return navigation.find(item => item.path === route.path)?.name ?? 'Overview'
@@ -50,7 +93,7 @@ const logout = async () => {
       <header class="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 class="text-3xl font-extrabold tracking-tight text-black">
-            Dashboard.
+            {{ activePage }}.
           </h1>
           <p class="mt-1 text-sm text-black/60">
             Manage and monitor your Discord bot.
@@ -58,10 +101,14 @@ const logout = async () => {
         </div>
 
         <div class="flex items-center gap-3">
+          <span v-if="username" class="text-sm font-semibold text-black/70">
+            {{ username }}
+          </span>
+
           <div class="flex items-center gap-2 rounded-lg bg-white px-4 py-2.5">
-            <span class="h-2.5 w-2.5 rounded-full bg-green-500"></span>
+            <span class="h-2.5 w-2.5 rounded-full" :class="botDotClass"></span>
             <span class="text-sm font-semibold text-black">
-              Bot Online
+              {{ botLabel }}
             </span>
           </div>
 
@@ -94,7 +141,7 @@ const logout = async () => {
               </div>
 
               <div>
-                <p class="font-bold text-black">Best Bot</p>
+                <p class="font-bold text-black">{{ botStatus?.user?.name ?? 'Best Bot' }}</p>
                 <p class="text-xs text-gray-400">
                   Discord Application
                 </p>
