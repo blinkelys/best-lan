@@ -19,7 +19,9 @@
     "typecheck": "npm run typecheck:server",
     "build": "tsc",
     "start": "node dist/app.js",
-    "dev": "nodemon --exec ts-node --files src/app.ts"
+    "dev": "nodemon --exec ts-node --files src/app.ts",
+    "create-admin": "node dist/scripts/createAdmin.js",
+    "create-admin:dev": "ts-node --files src/scripts/createAdmin.ts"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
