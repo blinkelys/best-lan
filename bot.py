@@ -8,7 +8,12 @@ from dotenv import load_dotenv
 
 # Leser .env ved lokal utvikling. Variabler som allerede er satt
 # (f.eks. fra systemd sin EnvironmentFile) blir ikke overskrevet.
-load_dotenv()
+try:
+    load_dotenv()
+except PermissionError:
+    # In Docker the repo (and its root-only .env) is mounted, but compose
+    # already passes the needed variables, so the file isn't needed.
+    pass
 
 class DiscordBot(commands.Bot):
     async def setup_hook(self):
