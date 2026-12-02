@@ -36,8 +36,10 @@ const corsConfig = {
 
 app.use(cors(corsConfig));
 
+app.disable("x-powered-by");
+
 // Json support
-app.use(express.json());
+app.use(express.json({ limit: "64kb" }));
 
 // Trust only the nginx proxy in front of the API (one hop). "true" would
 // let clients spoof their IP with X-Forwarded-For and dodge rate limits.
@@ -84,6 +86,19 @@ import userRoutes from './routes/users'
 app.use('/api/auth', authRoutes)
 app.use('/api/bot', botRoutes)
 app.use('/api/users', userRoutes)
+
+app.use('/api', (_req: Request, res: Response) => {
+  res.status(404).json({ message: 'Not found' })
+})
+
+// Never send stack traces or internal error details to the client.
+app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
+  const status = typeof err?.status === 'number' && err.status < 500 ? err.status : 500
+  if (status === 500) console.error('Unhandled error:', err)
+  res.status(status).json({
+    message: status === 500 ? 'Internal server error' : 'Bad request',
+  })
+})
 
 // Start the server
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
