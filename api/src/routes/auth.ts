@@ -2,14 +2,18 @@ import { Router, Request, Response } from 'express'
 import User from '../models/User'
 import bcrypt from 'bcryptjs'
 import { authenticate } from '../middleware/auth'
+import { createFailureLimiter } from '../middleware/rateLimit'
 
 const router = Router()
+
+// 10 failed logins per IP per 15 minutes.
+const loginLimiter = createFailureLimiter(10, 15 * 60 * 1000)
 
 // Hash of a random string, compared against when the username doesn't exist.
 const DUMMY_HASH = bcrypt.hashSync('timing-safe-dummy-password', 12)
 
 // POST /auth/login
-router.post('/login', async (req: Request, res: Response) => {
+router.post('/login', loginLimiter.middleware, async (req: Request, res: Response) => {
     try {
         const { username, password } = req.body
 
@@ -35,10 +39,13 @@ router.post('/login', async (req: Request, res: Response) => {
             : (await bcrypt.compare(password, DUMMY_HASH), false)
 
         if (!user || !passwordMatches) {
+            loginLimiter.recordFailure(req)
             return res.status(401).json({
                 message: 'Invalid username or password',
             })
         }
+
+        loginLimiter.reset(req)
 
         // New session ID on login, to prevent session fixation.
         await new Promise<void>((resolve, reject) =>

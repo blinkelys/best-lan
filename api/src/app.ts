@@ -39,7 +39,9 @@ app.use(cors(corsConfig));
 // Json support
 app.use(express.json());
 
-app.set("trust proxy", true);
+// Trust only the nginx proxy in front of the API (one hop). "true" would
+// let clients spoof their IP with X-Forwarded-For and dodge rate limits.
+app.set("trust proxy", Number(process.env.TRUST_PROXY_HOPS ?? 1));
 
 // Session config
 app.use(
