@@ -48,11 +48,15 @@ jobs:
           set -euo pipefail
           cd /opt/best-lan
           git pull --ff-only origin main
-          /opt/best-lan/.venv/bin/pip install -r requirements.txt
+          # discordbot.service runs docker compose; restart rebuilds images.
           sudo /usr/bin/systemctl restart discordbot.service
 
       - name: Verify bot is running
         run: |
-          sleep 15
+          # Image builds can take a while on first deploy.
+          for i in $(seq 30); do
+            systemctl is-active --quiet discordbot.service && break
+            sleep 10
+          done
           systemctl status discordbot.service --no-pager || true
           systemctl is-active --quiet discordbot.service

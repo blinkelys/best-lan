@@ -71,7 +71,12 @@ app.use(
       // The panel and API share an origin, so strict blocks CSRF without
       // breaking anything.
       sameSite: "strict",
-      secure: process.env.NODE_ENV === "production",
+      // Secure (HTTPS-only) by default in production. Set COOKIE_SECURE=false
+      // only when the panel is reached over an encrypted private network
+      // without HTTPS (e.g. plain http over Tailscale).
+      secure: process.env.COOKIE_SECURE
+        ? process.env.COOKIE_SECURE === "true"
+        : process.env.NODE_ENV === "production",
       maxAge: SESSION_TTL_MS,
     },
   }),
