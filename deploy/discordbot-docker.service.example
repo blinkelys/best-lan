@@ -1,0 +1,49 @@
+# Runs the whole stack (bot, api, web, mongodb) with Docker Compose.
+# Replaces discordbot.service.example. Keeps the same unit name, so the
+# CI deploy job's `systemctl restart discordbot.service` still works.
+#
+# Install:
+#   sudo cp deploy/discordbot-docker.service.example /etc/systemd/system/discordbot.service
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now discordbot.service
+#
+# Restart behaviour:
+#   - A crashed container is restarted by Docker (restart: unless-stopped).
+#   - If compose itself exits, systemd starts it again after 10 seconds.
+#   - Starts automatically at boot once Docker and Tailscale are up.
+
+[Unit]
+Description=Best LAN (Docker Compose: bot, api, web, mongodb)
+Requires=docker.service
+After=docker.service network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/best-lan
+
+# Non-secret, server-specific settings. Secrets live in /opt/best-lan/.env.
+# UID/GID of the user that owns /opt/best-lan (id discord).
+Environment=BOT_UID=1002
+Environment=BOT_GID=1002
+# Deploy key used by /update for git pull (mounted read-only).
+Environment=BOT_SSH_DIR=/home/discord/.ssh
+# Publish the panel only on the Tailscale IP. Tailscale encrypts the
+# traffic, so the cookie can be sent over plain http there.
+Environment=WEB_BIND=100.115.147.13
+Environment=COOKIE_SECURE=false
+
+ExecStartPre=/usr/bin/docker compose build --pull
+ExecStart=/usr/bin/docker compose up --remove-orphans
+ExecStop=/usr/bin/docker compose stop
+
+Restart=always
+RestartSec=10
+TimeoutStartSec=900
+TimeoutStopSec=60
+
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
