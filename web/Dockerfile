@@ -7,7 +7,8 @@ ARG VITE_API_URL=/api
 ENV VITE_API_URL=$VITE_API_URL
 
 COPY package*.json ./
-RUN npm install --omit-dev
+# Build needs devDependencies (vue-tsc, vite); only dist/ ships in the image
+RUN npm ci
 
 COPY . .
 RUN npm run build
