@@ -12,6 +12,8 @@ MAX_EVENTS = 50
 
 started_at = time.time()
 command_usage = Counter()
+# Session counters: "member_joins", "member_leaves", "temp_rooms_created".
+session = Counter()
 events = deque(maxlen=MAX_EVENTS)
 
 

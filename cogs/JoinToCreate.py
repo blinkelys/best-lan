@@ -3,6 +3,7 @@ from discord.ext import commands
 from discord.ui import View, Select, UserSelect
 
 import bot_config
+import bot_stats
 
 # The IDs for the "Join to create"-channel, the category where channels are
 # created and the Omega Admin role are set from the admin panel (see bot_config.py).
@@ -170,6 +171,7 @@ class JoinToCreate(commands.Cog):
 
                 await member.move_to(new_channel)
                 self.active_channels[new_channel.id] = member.id
+                bot_stats.session["temp_rooms_created"] += 1
 
                 #The text that pops up where it tells you what you can do with the channel.
                 embed = discord.Embed(

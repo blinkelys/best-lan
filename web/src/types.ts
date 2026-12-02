@@ -10,13 +10,24 @@ export interface BotStatus {
   cogs: string[]
 }
 
-export interface Guild {
+export interface VoiceChannelNow {
   id: string
   name: string
+  members: { name: string; avatar_url: string }[]
+}
+
+export interface ServerStats {
+  name: string
   icon_url: string | null
-  member_count: number
-  channel_count: number
+  members: { total: number; humans: number; bots: number; online: number; in_voice: number }
+  new_members: { today: number; week: number }
+  text_channel_count: number
+  voice_channel_count: number
   role_count: number
+  temp_rooms_active: number
+  voice_channels: VoiceChannelNow[]
+  top_commands: { name: string; uses: number }[]
+  session: { member_joins: number; member_leaves: number; temp_rooms_created: number }
 }
 
 export interface ActivityEvent {
