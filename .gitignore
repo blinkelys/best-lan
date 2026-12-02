@@ -48,3 +48,6 @@ data/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Placeholder mount when no deploy key is used (docker-compose.yml)
+.no-ssh/

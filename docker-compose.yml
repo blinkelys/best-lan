@@ -6,17 +6,23 @@
 
 services:
   bot:
-    image: python:3.12-slim
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # UID/GID that owns this repository on the host (id -u / id -g).
+        BOT_UID: ${BOT_UID:-1000}
+        BOT_GID: ${BOT_GID:-1000}
     container_name: best-lan-bot
-    working_dir: /app
     volumes:
+      # Repo mounted so /update can git pull and reload cogs.
       - ./:/app
-    command: >
-      sh -c "pip install --no-cache-dir -r requirements.txt &&
-             python bot.py"
+      # Read-only deploy key for git pull (optional, see docs/adminpanel.md).
+      - ${BOT_SSH_DIR:-./.no-ssh}:/home/bot/.ssh:ro
     restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
     environment:
-      - PYTHONUNBUFFERED=1
       - DISCORD_TOKEN=${DISCORD_TOKEN:?DISCORD_TOKEN is required}
       - BOT_API_TOKEN=${BOT_API_TOKEN:?BOT_API_TOKEN is required}
       # Listen on the internal network so the api container can reach it.
