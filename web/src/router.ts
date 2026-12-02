@@ -36,6 +36,10 @@ const routes: RouteRecordRaw[] = [
         component: Users,
         meta: { requiresAuth: true },
     },
+    {
+        path: '/:pathMatch(.*)*',
+        redirect: '/dashboard',
+    },
 ]
 
 export const router = createRouter({
