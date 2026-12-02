@@ -1,8 +1,12 @@
 import { Router, Request, Response } from 'express'
 import User from '../models/User'
+import bcrypt from 'bcryptjs'
 import { authenticate } from '../middleware/auth'
 
 const router = Router()
+
+// Hash of a random string, compared against when the username doesn't exist.
+const DUMMY_HASH = bcrypt.hashSync('timing-safe-dummy-password', 12)
 
 // POST /auth/login
 router.post('/login', async (req: Request, res: Response) => {
@@ -24,13 +28,28 @@ router.post('/login', async (req: Request, res: Response) => {
             username: username.trim().toLowerCase(),
         }).select('+password')
 
-        if (!user || !(await user.comparePassword(password))) {
+        // Always run bcrypt, so response time doesn't reveal whether the
+        // username exists.
+        const passwordMatches = user
+            ? await user.comparePassword(password)
+            : (await bcrypt.compare(password, DUMMY_HASH), false)
+
+        if (!user || !passwordMatches) {
             return res.status(401).json({
                 message: 'Invalid username or password',
             })
         }
 
+        // New session ID on login, to prevent session fixation.
+        await new Promise<void>((resolve, reject) =>
+            req.session.regenerate((error) => (error ? reject(error) : resolve()))
+        )
+
         req.session.userId = user._id.toString()
+
+        await new Promise<void>((resolve, reject) =>
+            req.session.save((error) => (error ? reject(error) : resolve()))
+        )
 
         return res.json({
             message: 'Login successful',
