@@ -1,0 +1,77 @@
+# Values like ${SESSION_SECRET} come from the .env file next to this file
+# (see .env.example). Compose refuses to start if a required one is missing.
+#
+# Only the web container is published. The API, bot admin API and MongoDB
+# are reachable only on the internal Docker network.
+
+services:
+  bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # UID/GID that owns this repository on the host (id -u / id -g).
+        BOT_UID: ${BOT_UID:-1000}
+        BOT_GID: ${BOT_GID:-1000}
+    container_name: best-lan-bot
+    volumes:
+      # Repo mounted so /update can git pull and reload cogs.
+      - ./:/app
+      # Read-only deploy key for git pull (optional, see docs/adminpanel.md).
+      - ${BOT_SSH_DIR:-./.no-ssh}:/home/bot/.ssh:ro
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      - DISCORD_TOKEN=${DISCORD_TOKEN:?DISCORD_TOKEN is required}
+      - BOT_API_TOKEN=${BOT_API_TOKEN:?BOT_API_TOKEN is required}
+      # Listen on the internal network so the api container can reach it.
+      - BOT_API_HOST=0.0.0.0
+      - BOT_API_PORT=8000
+
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: best-lan-api
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - PORT=5000
+      - SESSION_SECRET=${SESSION_SECRET:?SESSION_SECRET is required}
+      - DB_USER=${MONGO_ROOT_USER:-bestlan}
+      - DB_PASS=${MONGO_ROOT_PASSWORD:?MONGO_ROOT_PASSWORD is required}
+      - DB_HOST=mongodb
+      - DB_PORT=27017
+      - DB_NAME=bestlan
+      - DB_AUTHSOURCE=admin
+      - BOT_API_URL=http://bot:8000
+      - BOT_API_TOKEN=${BOT_API_TOKEN:?BOT_API_TOKEN is required}
+    depends_on:
+      - mongodb
+      - bot
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    container_name: best-lan-web
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+
+  mongodb:
+    image: mongo:7
+    container_name: best-lan-mongodb
+    restart: unless-stopped
+    volumes:
+      - mongodb_data:/data/db
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER:-bestlan}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?MONGO_ROOT_PASSWORD is required}
+      MONGO_INITDB_DATABASE: bestlan
+
+volumes:
+  mongodb_data:

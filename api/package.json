@@ -1,0 +1,50 @@
+{
+  "name": "cue-api",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/blinkelys-productions/cue-api#readme",
+  "bugs": {
+    "url": "https://github.com/blinkelys-productions/cue-api/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/blinkelys-productions/cue-api.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "app.ts",
+  "scripts": {
+    "typecheck:server": "npx tsc --noEmit",
+    "typecheck": "npm run typecheck:server",
+    "build": "tsc",
+    "start": "node dist/app.js",
+    "dev": "nodemon --exec ts-node --files src/app.ts",
+    "create-admin": "node dist/scripts/createAdmin.js",
+    "create-admin:dev": "ts-node --files src/scripts/createAdmin.ts"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "bcryptjs": "^3.0.3",
+    "connect-mongo": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.1"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/express-session": "^1.18.2",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^25.2.3",
+    "nodemon": "^3.0.2",
+    "prettier": "^3.8.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

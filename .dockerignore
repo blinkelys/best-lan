@@ -1,0 +1,3 @@
+# The bot image only needs requirements.txt; code is mounted at runtime.
+*
+!requirements.txt
