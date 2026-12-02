@@ -9,6 +9,7 @@ port to the internet.
 import hmac
 import os
 import time
+from datetime import datetime, timedelta, timezone
 
 import discord
 from aiohttp import web
@@ -19,6 +20,7 @@ import bot_config
 import bot_stats
 
 MIN_TOKEN_LENGTH = 32
+TOP_COMMANDS = 5
 
 
 def _id(value):
@@ -87,7 +89,7 @@ class AdminApi(commands.Cog):
         )
         app.add_routes([
             web.get("/status", self.get_status),
-            web.get("/guilds", self.get_guilds),
+            web.get("/server", self.get_server),
             web.get("/commands", self.get_commands),
             web.get("/activity", self.get_activity),
             web.get("/config", self.get_config),
@@ -135,19 +137,66 @@ class AdminApi(commands.Cog):
             "cogs": sorted(bot.cogs),
         })
 
-    # GET /guilds
-    async def get_guilds(self, request: web.Request):
-        return web.json_response([
-            {
-                "id": _id(guild.id),
-                "name": guild.name,
-                "icon_url": guild.icon.url if guild.icon else None,
-                "member_count": guild.member_count or 0,
-                "channel_count": len(guild.channels),
-                "role_count": len(guild.roles),
-            }
-            for guild in sorted(self.bot.guilds, key=lambda g: g.name.lower())
-        ])
+    # GET /server
+    async def get_server(self, request: web.Request):
+        """Live stats for the server the bot runs in (the bot is single-server)."""
+        guild = self.bot.guilds[0] if self.bot.guilds else None
+        if guild is None:
+            return web.json_response(None)
+
+        now = datetime.now(timezone.utc)
+        midnight = now.replace(hour=0, minute=0, second=0, microsecond=0)
+        week_ago = now - timedelta(days=7)
+
+        humans = [m for m in guild.members if not m.bot]
+        joined = [m.joined_at for m in humans if m.joined_at]
+
+        voice_channels = []
+        for channel in guild.voice_channels:
+            members = [m for m in channel.members if not m.bot]
+            if members:
+                voice_channels.append({
+                    "id": _id(channel.id),
+                    "name": channel.name,
+                    "members": [
+                        {"name": m.display_name, "avatar_url": m.display_avatar.url}
+                        for m in members
+                    ],
+                })
+        voice_channels.sort(key=lambda c: len(c["members"]), reverse=True)
+
+        jtc = self.bot.get_cog("JoinToCreate")
+
+        return web.json_response({
+            "name": guild.name,
+            "icon_url": guild.icon.url if guild.icon else None,
+            "members": {
+                "total": guild.member_count or len(guild.members),
+                "humans": len(humans),
+                "bots": len(guild.members) - len(humans),
+                # Needs the presence intent; without it everyone shows as offline.
+                "online": sum(1 for m in humans if m.status != discord.Status.offline),
+                "in_voice": sum(len(c["members"]) for c in voice_channels),
+            },
+            "new_members": {
+                "today": sum(1 for d in joined if d >= midnight),
+                "week": sum(1 for d in joined if d >= week_ago),
+            },
+            "text_channel_count": len(guild.text_channels),
+            "voice_channel_count": len(guild.voice_channels),
+            "role_count": len(guild.roles),
+            "temp_rooms_active": len(jtc.active_channels) if jtc else 0,
+            "voice_channels": voice_channels,
+            "top_commands": [
+                {"name": name, "uses": uses}
+                for name, uses in bot_stats.command_usage.most_common(TOP_COMMANDS)
+            ],
+            "session": {
+                "member_joins": bot_stats.session["member_joins"],
+                "member_leaves": bot_stats.session["member_leaves"],
+                "temp_rooms_created": bot_stats.session["temp_rooms_created"],
+            },
+        })
 
     # GET /commands
     async def get_commands(self, request: web.Request):

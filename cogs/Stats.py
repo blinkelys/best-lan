@@ -30,10 +30,12 @@ class Stats(commands.Cog):
 
     @commands.Cog.listener()
     async def on_member_join(self, member: discord.Member):
+        bot_stats.session["member_joins"] += 1
         bot_stats.record_event("Member joined", f"{member.display_name} · {member.guild.name}")
 
     @commands.Cog.listener()
     async def on_member_remove(self, member: discord.Member):
+        bot_stats.session["member_leaves"] += 1
         bot_stats.record_event("Member left", f"{member.display_name} · {member.guild.name}")
 
 

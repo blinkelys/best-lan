@@ -28,8 +28,8 @@ const proxy =
 
 // GET /api/bot/status
 router.get("/status", proxy("GET", "/status"));
-// GET /api/bot/guilds
-router.get("/guilds", proxy("GET", "/guilds"));
+// GET /api/bot/server
+router.get("/server", proxy("GET", "/server"));
 // GET /api/bot/commands
 router.get("/commands", proxy("GET", "/commands"));
 // GET /api/bot/activity
