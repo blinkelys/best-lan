@@ -6,6 +6,8 @@ import utils
 from discord.ext import commands
 from dotenv import load_dotenv
 
+# Leser .env ved lokal utvikling. Variabler som allerede er satt
+# (f.eks. fra systemd sin EnvironmentFile) blir ikke overskrevet.
 try:
     load_dotenv()
 except PermissionError:
@@ -15,10 +17,8 @@ except PermissionError:
 
 class DiscordBot(commands.Bot):
     async def setup_hook(self):
-        # 1. Last inn cogs først (flyttet hit for at Tickets-cogen skal bli registrert i tide)
         await utils.setup_bot(self)
         
-        # 2. Synkroniser alle kommandoer (inkludert Tickets)
         synced = await self.tree.sync()
         print(f"Synced {len(synced)} slash commands", flush=True)
 
@@ -26,9 +26,9 @@ class DiscordBot(commands.Bot):
 async def main():
     intents = discord.Intents().all()
     intents.members = True
+    # All commands are slash commands. commands.Bot still needs a prefix,
+    # so mentioning the bot is used, but no prefix commands are registered.
     bot = DiscordBot(command_prefix=commands.when_mentioned, intents=intents, help_command=None)
-
-    # (utils.setup_bot(bot) er fjernet herfra, siden den nå kjøres trygt i setup_hook ovenfor)
 
     token = os.environ.get("DISCORD_TOKEN")
     if not token:

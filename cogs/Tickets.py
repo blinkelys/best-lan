@@ -2,16 +2,24 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
-#These are the channels where stuff will happen.
 TICKET_CREATE_CHANNEL_ID = 1574334591446286347
 ADMIN_CHANNEL_ID = 1574338801113763911
 
-#This class is used to create a modal for users to submit their support tickets.
 class TicketModal(discord.ui.Modal, title="Create Support Ticket"):
+    #This is where you put the title of what the problem is.
+    ticket_title = discord.ui.TextInput(
+        label="Ticket Title / Overskrift",
+        style=discord.TextStyle.short,
+        placeholder="F.eks. Problem med nettverk eller Server crash...",
+        required=True,
+        max_length=100
+    )
+    
+    #this is the field for the user to describe their problem.
     problem_input = discord.ui.TextInput(
         label="What is your problem?",
         style=discord.TextStyle.paragraph,
-        placeholder="Describe your issue here...",
+        placeholder="Beskriv problemet ditt her...",
         required=True,
         max_length=1000
     )
@@ -21,15 +29,14 @@ class TicketModal(discord.ui.Modal, title="Create Support Ticket"):
         self.staff_channel = staff_channel
 
     async def on_submit(self, interaction: discord.Interaction):
-        # Send a confirmation to the user
         await interaction.response.send_message(
             "✅ Your ticket has been submitted to the staff! They will look into it soon.",
             ephemeral=True
         )
 
-        # Create an embed for the staff channel containing the user's problem
+        # Create an embed to send to the staff channel with the ticket details
         embed = discord.Embed(
-            title="New Support Ticket",
+            title=f"🎫 {self.ticket_title.value}",
             description=self.problem_input.value,
             color=discord.Color.green()
         )
@@ -37,16 +44,39 @@ class TicketModal(discord.ui.Modal, title="Create Support Ticket"):
         embed.add_field(name="User", value=interaction.user.mention, inline=False)
         embed.set_footer(text=f"User ID: {interaction.user.id}")
 
-        # Forward the ticket to the internal staff channel
+        # sends the embed to the admins chat where they can solve the problem.
+        view = TicketStaffView()
         try:
-            await self.staff_channel.send(embed=embed)
+            await self.staff_channel.send(embed=embed, view=view)
         except Exception as e:
             print(f"Could not send ticket to staff channel: {e}")
 
 
+#This class is used to make the ticket system better for the admins to use.
+class TicketStaffView(discord.ui.View):
+    def __init__(self):
+        super().__init__(timeout=None)  # Persistent view
+
+    @discord.ui.button(label="Mark as Resolved", style=discord.ButtonStyle.danger, emoji="✅", custom_id="persistent_ticket:resolve")
+    async def resolve_button(self, interaction: discord.Interaction, button: discord.ui.Button):
+        embed = interaction.message.embeds[0]
+        #Updates the embed to show that the ticket has been resolved.
+        embed.color = discord.Color.greyple()
+        if not embed.title.startswith("[LØST]"):
+            embed.title = f"[LØST] {embed.title}"
+
+        #Deactivates the button so it can't be pressed again.
+        button.disabled = True
+        button.label = "Resolved"
+        button.style = discord.ButtonStyle.secondary
+
+        await interaction.response.edit_message(embed=embed, view=self)
+        await interaction.followup.send(f"Ticketen ble markert som løst av {interaction.user.mention}.", ephemeral=True)
+
+
 class TicketButtonView(discord.ui.View):
     def __init__(self, bot):
-        super().__init__(timeout=None)  # Persistent view so it works even if bot restarts
+        super().__init__(timeout=None)
         self.bot = bot
 
     @discord.ui.button(label="Create Ticket", style=discord.ButtonStyle.primary, emoji="🎫", custom_id="persistent_ticket:create")
@@ -59,7 +89,6 @@ class TicketButtonView(discord.ui.View):
             )
             return
 
-        # Open the modal/form for the user to type their problem right away
         modal = TicketModal(staff_channel)
         await interaction.response.send_modal(modal)
 
@@ -67,14 +96,13 @@ class TicketButtonView(discord.ui.View):
 class Tickets(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
-        # Register the persistent view so the button stays active when bot reboots
         self.bot.add_view(TicketButtonView(bot))
+        self.bot.add_view(TicketStaffView())
 
     @commands.Cog.listener()
     async def on_ready(self):
         print("Ticket system loaded successfully.")
 
-    # Slash command for an admin to post the persistent button message in the specified channel
     @app_commands.command(
         name="setup_tickets",
         description="Deploy the persistent ticket creation panel"
