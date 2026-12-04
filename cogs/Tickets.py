@@ -8,9 +8,9 @@ ADMIN_CHANNEL_ID = 1574338801113763911
 class TicketModal(discord.ui.Modal, title="Create Support Ticket"):
     #This is where you put the title of what the problem is.
     ticket_title = discord.ui.TextInput(
-        label="Ticket Title / Overskrift",
+        label="Ticket Title",
         style=discord.TextStyle.short,
-        placeholder="F.eks. Problem med nettverk eller Server crash...",
+        placeholder="Enter a brief title for your ticket...",
         required=True,
         max_length=100
     )
@@ -19,7 +19,7 @@ class TicketModal(discord.ui.Modal, title="Create Support Ticket"):
     problem_input = discord.ui.TextInput(
         label="What is your problem?",
         style=discord.TextStyle.paragraph,
-        placeholder="Beskriv problemet ditt her...",
+        placeholder="Describe your problem here...",
         required=True,
         max_length=1000
     )
@@ -30,7 +30,7 @@ class TicketModal(discord.ui.Modal, title="Create Support Ticket"):
 
     async def on_submit(self, interaction: discord.Interaction):
         await interaction.response.send_message(
-            "✅ Your ticket has been submitted to the staff! They will look into it soon.",
+            "✅ Your ticket has been submitted to the admins! They will look into it soon.",
             ephemeral=True
         )
 
@@ -49,7 +49,7 @@ class TicketModal(discord.ui.Modal, title="Create Support Ticket"):
         try:
             await self.staff_channel.send(embed=embed, view=view)
         except Exception as e:
-            print(f"Could not send ticket to staff channel: {e}")
+            print(f"Could not send ticket to admin channel: {e}")
 
 
 #This class is used to make the ticket system better for the admins to use.
@@ -71,7 +71,7 @@ class TicketStaffView(discord.ui.View):
         button.style = discord.ButtonStyle.secondary
 
         await interaction.response.edit_message(embed=embed, view=self)
-        await interaction.followup.send(f"Ticketen ble markert som løst av {interaction.user.mention}.", ephemeral=True)
+        await interaction.followup.send(f"The ticket has been marked as resolved by {interaction.user.mention}.", ephemeral=True)
 
 
 class TicketButtonView(discord.ui.View):
@@ -119,7 +119,7 @@ class Tickets(commands.Cog):
 
         embed = discord.Embed(
             title="Support Tickets",
-            description="Click the button below to create a support ticket and describe your issue.",
+            description="Click the button below to create a support ticket and describe your issue. Our admins can also help you in chat if they are online, and its a smaller problem",
             color=discord.Color.blue()
         )
         view = TicketButtonView(self.bot)
