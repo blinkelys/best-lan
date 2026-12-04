@@ -1,17 +1,19 @@
+#The stuff that gets imported for everything to run.
 import discord
 from discord import app_commands
 from discord.ext import commands
 
-
+#This class is used to create a custom embed in discord.
 class EmbedCog(commands.Cog):
     def __init__(self, bot: commands.Bot):
         self.bot = bot
-
+   
+    #This command is used to create a custom embed in discord.
     @app_commands.command(
         name="embed",
         description="Create a custom Discord embed"
     )
-    @app_commands.checks.has_permissions(administrator=True)  # <-- Sperren du legger til
+    @app_commands.checks.has_permissions(administrator=True)
     @app_commands.describe(
         channel="Channel to send the embed to",
         title="Embed title",
@@ -21,6 +23,8 @@ class EmbedCog(commands.Cog):
         image="Image URL",
         thumbnail="Thumbnail URL"
     )
+    
+    #This function is used to create a custom embed in discord.
     async def embed(
         self,
         interaction: discord.Interaction,
@@ -68,7 +72,7 @@ class EmbedCog(commands.Cog):
                 ephemeral=True
             )
 
-    # Denne fanger opp feilen og gir en fin beskjed hvis en vanlig bruker prøver
+    #Error handeling for the embed command.
     @embed.error
     async def embed_error(self, interaction: discord.Interaction, error: app_commands.AppCommandError):
         if isinstance(error, app_commands.MissingPermissions):
@@ -77,6 +81,6 @@ class EmbedCog(commands.Cog):
                 ephemeral=True
             )
 
-
+#This function is used to set up the cog in the bot.
 async def setup(bot):
     await bot.add_cog(EmbedCog(bot))
