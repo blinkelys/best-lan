@@ -38,7 +38,7 @@ class TicketModal(discord.ui.Modal, title="Create Support Ticket"):
         embed = discord.Embed(
             title=f"🎫 {self.ticket_title.value}",
             description=self.problem_input.value,
-            color=discord.Color.green()
+            color=discord.Color.greyple()
         )
         embed.set_author(name=str(interaction.user), icon_url=interaction.user.display_avatar.url)
         embed.add_field(name="User", value=interaction.user.mention, inline=False)
@@ -61,7 +61,7 @@ class TicketStaffView(discord.ui.View):
     async def resolve_button(self, interaction: discord.Interaction, button: discord.ui.Button):
         embed = interaction.message.embeds[0]
         #Updates the embed to show that the ticket has been resolved.
-        embed.color = discord.Color.greyple()
+        embed.color = discord.Color.green()
         if not embed.title.startswith("[LØST]"):
             embed.title = f"[LØST] {embed.title}"
 
