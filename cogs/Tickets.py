@@ -62,8 +62,8 @@ class TicketAdminView(discord.ui.View):
         embed = interaction.message.embeds[0]
         #Updates the embed to show that the ticket has been resolved.
         embed.color = discord.Color.green()
-        if not embed.title.startswith("[LØST]"):
-            embed.title = f"[LØST] {embed.title}"
+        if not embed.title.startswith("[Solved]"):
+            embed.title = f"[Solved] {embed.title}"
 
         #Deactivates the button so it can't be pressed again.
         button.disabled = True
