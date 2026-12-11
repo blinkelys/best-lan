@@ -6,11 +6,11 @@ Vi skal utvikle og drifte et lite digitalt community med Discord-server og en eg
 
 | Felt | Innhold |
 |---|---|
-| Gruppenavn | [Fyll ut] |
-| Gruppemedlemmer | [Fyll ut] |
-| Tema | [Fyll ut] |
-| Målgruppe | [Fyll ut] |
-| Hva tjenesten hjelper brukerne med | [Fyll ut] |
+| Gruppenavn | [mor] |
+| Gruppemedlemmer | [Martinus, Oliver, Raiden] |
+| Tema | [LAN-server] |
+| Målgruppe | [Gamere som vil på LAN] |
+| Hva tjenesten hjelper brukerne med | [Informasjon og hjelp for å gjøre seg klar til LAN.] |
 
 ## Kom i gang
 
@@ -41,11 +41,11 @@ Se [driftsdokumentasjonen](docs/drift.md) for fullstendig serveroppsett og start
 
 | Innstilling | Verdi |
 |---|---|
-| Python-versjon | [Fyll ut] |
-| Startfil | [For eksempel bot.py] |
-| Kommando-prefiks | [For eksempel !] |
-| Token-variabel | [For eksempel DISCORD_TOKEN] |
-| systemd-tjeneste | [For eksempel discordbot.service] |
+| Python-versjon | [Python 3.14] |
+| Startfil | [bot.py] |
+| Kommando-prefiks | [/] |
+| Token-variabel | [DISCORD_TOKEN] |
+| systemd-tjeneste | [dotenv] |
 
 Token leses fra miljøvariabel. En `.env`-fil blir bare lest automatisk dersom startkoden er satt opp for det. På serveren kan systemd bruke `EnvironmentFile=`.
 
@@ -53,7 +53,7 @@ Token leses fra miljøvariabel. En `.env`-fil blir bare lest automatisk dersom s
 
 | Funksjon | Brukerbehov | Kommando eller hendelse | Status |
 |---|---|---|---|
-| [Fyll ut] | [Fyll ut] | [Fyll ut] | [Planlagt / under arbeid / ferdig] |
+| [embed] | [Lage embeds] | [/embed] | [ferdig] |
 
 ## Dokumentasjon
 
@@ -63,8 +63,5 @@ Token leses fra miljøvariabel. En `.env`-fil blir bare lest automatisk dersom s
 - [Brukerstøtte og brukerveiledning](docs/brukerstotte.md)
 - [Testing, kilder og refleksjon](docs/test-og-refleksjon.md)
 
-## Kjente feil og begrensninger
-
-[Beskriv konkrete begrensninger og eventuell midlertidig løsning.]
-
 **Ikke legg token, passord, private nøkler eller unødvendige personopplysninger i repositoryet.**
+<img width="468" height="648" alt="image" src="https://github.com/user-attachments/assets/4f9ef312-4b06-47b7-b7bf-6c8bc1c908a9" />
