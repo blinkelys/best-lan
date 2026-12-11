@@ -85,14 +85,14 @@ Hvis KI ikke er brukt, skriv det.
 
 ## 7. Individuell refleksjon
 
-### Gruppemedlem 1: [Navn]
+### Gruppemedlem 1: Martinus
 
-- Mine viktigste bidrag: [Fyll ut]
-- Dette lærte jeg i DRS: [Fyll ut]
-- Dette lærte jeg i BRS: [Fyll ut]
-- Dette lærte jeg i UTV: [Fyll ut]
-- En feil jeg undersøkte og hvordan jeg løste den: [Fyll ut]
-- Dette kan jeg forklare og demonstrere selv: [Fyll ut]
+- Mine viktigste bidrag: system utvikling og hardware setup, git veiledning
+- Dette lærte jeg i DRS: Hardware setup for discordbotter spesifikt
+- Dette lærte jeg i BRS: Oppsett av hjelpe system og brukervenlig administrativt system
+- Dette lærte jeg i UTV: faen me ingenting. 
+- En feil jeg undersøkte og hvordan jeg løste den: slash command registrar, måtte skrive om hele register systemet og fase ut prefix metoden for å implementere fast støtte for slash commands.
+- Dette kan jeg forklare og demonstrere selv: Hele utviklings prosessen, kodebasen, web panelet, hardware oppsettet, git.
 
 ### Gruppemedlem 2: [Navn]
 
