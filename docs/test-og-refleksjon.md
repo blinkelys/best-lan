@@ -32,8 +32,8 @@ Feiltester gjennomføres kontrollert og avtales med lærer når de påvirker and
 
 ## 2. Brukertest med en annen gruppe
 
-- Testgruppe: [Gruppenavn]
-- Dato: [Dato]
+- Testgruppe: [AN]
+- Dato: [8.12.26]
 
 Be testgruppen løse disse oppgavene uten muntlig veiledning først:
 
@@ -85,6 +85,7 @@ Hvis KI ikke er brukt, skriv det.
 
 ## 7. Individuell refleksjon
 
+
 ### Gruppemedlem 1: Martinus
 
 - Mine viktigste bidrag: system utvikling og hardware setup, git veiledning
@@ -94,7 +95,7 @@ Hvis KI ikke er brukt, skriv det.
 - En feil jeg undersøkte og hvordan jeg løste den: slash command registrar, måtte skrive om hele register systemet og fase ut prefix metoden for å implementere fast støtte for slash commands.
 - Dette kan jeg forklare og demonstrere selv: Hele utviklings prosessen, kodebasen, web panelet, hardware oppsettet, git.
 
-### Gruppemedlem 2: [Navn]
+### Gruppemedlem 2: [Raiden]
 
 - Mine viktigste bidrag: [Fyll ut]
 - Dette lærte jeg i DRS: [Fyll ut]
@@ -102,3 +103,12 @@ Hvis KI ikke er brukt, skriv det.
 - Dette lærte jeg i UTV: [Fyll ut]
 - En feil jeg undersøkte og hvordan jeg løste den: [Fyll ut]
 - Dette kan jeg forklare og demonstrere selv: [Fyll ut]
+
+### Gruppemedlem 3: [Oliver]
+
+- Mine viktigste bidrag: [Mine viktigste bidrag er Join to create kanalen, og en god del av discord serveren]
+- Dette lærte jeg i DRS: [Github, litt om hvordan man setter opp en server]
+- Dette lærte jeg i BRS: [Hvordan lage en Discord server som brukere kan bruke]
+- Dette lærte jeg i UTV: [Github, De forskjellige funksjoner som er spesefike til discord, og litt forskjellige andre deler]
+- En feil jeg undersøkte og hvordan jeg løste den: [Medlemer kunne ikke se all informasjonen i serveren selv om de skulle. Fikset det med å forandre på roller og permissions.]
+- Dette kan jeg forklare og demonstrere selv: [Discord serveren, mesteparten av koden fra join to create of ticets]
