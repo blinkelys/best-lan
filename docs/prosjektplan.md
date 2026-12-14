@@ -24,31 +24,30 @@ Begge skal delta i DRS, BRS og UTV, selv om dere fordeler hovedansvar.
 
 | Område | Hovedansvarlig | Partnerens bidrag |
 |---|---|---|
-| Ubuntu, SSH og systemd | [Navn] | [Fyll ut] |
-| Discord-struktur og support | [Navn] | [Fyll ut] |
-| Botutvikling | [Navn] | [Fyll ut] |
-| Testing og dokumentasjon | [Navn] | [Fyll ut] |
+| Ubuntu, SSH og systemd | [Martinus] | [Oliver: configurert Tailscape] |
+| Discord-struktur og support | [Oliver] | [Raiden] |
+| Botutvikling | [Oliver] | [Martinus: Fikset opp problemer og grunn struktur] |
+| Testing og dokumentasjon | [Alle] | [Alle testet og dokumenterte det de gjorde] |
 
 ## 4. Milepæler
 
 | Milepæl | Ferdig når | Planlagt dato | Status |
 |---|---|---|---|
-| Plan godkjent | Tema, behov og omfang er avklart | [Dato] | [Status] |
-| Grunnoppsett | SSH fungerer og boten er tilkoblet Discord | [Dato] | [Status] |
-| Første funksjon | Egen funksjon virker på serveren | [Dato] | [Status] |
-| Drift og CI | systemd og syntakskontroll fungerer | [Dato] | [Status] |
-| Brukertest | En annen gruppe har testet løsningen | [Dato] | [Status] |
-| Leveranse | Forbedringer og dokumentasjon er ferdige | [Dato] | [Status] |
+| Plan godkjent | Tema, behov og omfang er avklart | [20.11.26] | [Ferdig] |
+| Grunnoppsett | SSH fungerer og boten er tilkoblet Discord | [23.11.26] | [Ferdig] |
+| Første funksjon | Egen funksjon virker på serveren | [4.12.26] | [Ferdig] |
+| Drift og CI | systemd og syntakskontroll fungerer | [23.11.26] | [Ferdig] |
+| Brukertest | En annen gruppe har testet løsningen | [8.12.26] | [Ferdig] |
+| Leveranse | Forbedringer og dokumentasjon er ferdige | [14.12.26] | [Frdig] |
 
 ## 5. Risiko og tiltak
 
 | Risiko | Tiltak | Ansvarlig |
 |---|---|---|
-| Token blir delt | Hold det utenfor Git; tilbakekall og erstatt ved lekkasje | [Navn] |
-| Laptop går i hvilemodus | Test strøm- og lokkinnstillinger | [Navn] |
-| Oppdatering gjør boten ustabil | Behold kjent fungerende versjon og dokumenter tilbakeføring | [Navn] |
-| For stort omfang | Prioriter nødvendig funksjon først | [Navn] |
-| [Egen risiko] | [Tiltak] | [Navn] |
+| Token blir delt | Hold det utenfor Git; tilbakekall og erstatt ved lekkasje | [Martinus] |
+| Laptop går i hvilemodus | Test strøm- og lokkinnstillinger | [Burde ikke skje, men Martius eller de som er til stede fikser] |
+| Oppdatering gjør boten ustabil | Behold kjent fungerende versjon og dokumenter tilbakeføring | [Oliver] |
+| For stort omfang | Prioriter nødvendig funksjon først | [Raiden] |
 
 ## 6. Arbeidsrutine
 
@@ -63,4 +62,8 @@ Begge skal delta i DRS, BRS og UTV, selv om dere fordeler hovedansvar.
 
 | Dato | Hva gjorde vi, og hvem gjorde det? | Hindringer eller endringer | Neste steg |
 |---|---|---|---|
-| [Dato] | [Fyll ut] | [Fyll ut] | [Fyll ut] |
+| [23.11.26 - 27.11.26] | [Vi jobbet med å besteme idee, sette opp en enkel discord server og sette opp server sammen med bot] | [Ingen] | [Vet ikke] |
+| [30.11.26 - 4.12.26] | [Jobbet med de forskjellige funksjonene til boten] | [Ingen] | [Vet ikke] |
+| [7.12.26 - 11.12.26] | [Vi begynte på dokumentasjon] | [Burde startet med litt tidliger. For eksempel med logg] | [Vet ikke] |
+| [14.12.26] | [Gjorde ferdig dokumentasjon] | [Ingen] | [Filme] |
+| [15.12.26] | [Vi filmer inn koden og Discord serveren] | [Vi får se] | [Levere inn] |
