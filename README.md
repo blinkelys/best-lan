@@ -54,6 +54,10 @@ Token leses fra miljøvariabel. En `.env`-fil blir bare lest automatisk dersom s
 | Funksjon | Brukerbehov | Kommando eller hendelse | Status |
 |---|---|---|---|
 | [embed] | [Lage embeds] | [/embed] | [ferdig] |
+| [Join to create vc] | [Lage en egen kanal] | [joine join to create vc] | [ferdig] |
+| [Ticket] | [Får boten til å sende lag tickets meldingen] | [/setup_tickets] | [ferdig] |
+| [reload] | [Reloads all the cogs] | [/reload] | [ferdig] |
+| [update] | [Tar den nyeste versjonen fra GitHub og reload cogs] | [/embed] | [ferdig] |
 
 ## Dokumentasjon
 
@@ -64,4 +68,3 @@ Token leses fra miljøvariabel. En `.env`-fil blir bare lest automatisk dersom s
 - [Testing, kilder og refleksjon](docs/test-og-refleksjon.md)
 
 **Ikke legg token, passord, private nøkler eller unødvendige personopplysninger i repositoryet.**
-<img width="468" height="648" alt="image" src="https://github.com/user-attachments/assets/4f9ef312-4b06-47b7-b7bf-6c8bc1c908a9" />
