@@ -57,7 +57,7 @@ Registrer kilder dere faktisk brukte. Oppgi konkrete dokumentasjonssider og aktu
 | [Kilde] | [Fyll ut] | [Fyll ut] | [Fyll ut] |
 | [Kilde] | [Fyll ut] | [Fyll ut] | [Fyll ut] |
 | [Kilde] | [Fyll ut] | [Fyll ut] | [Fyll ut] |
-| [Kilde] | [Fyll ut] | [Fyll ut] | [Fyll ut] |
+| [https://chatgpt.com/] | [Brukt til å lære hvordan discrd bot urvikling fungerer og genrel hjelp når vi ikke viste hvordan vi skulle fikse ett problem] | [De forskjellige delene av discord boter] | [Testing] |
 | [https://docs.github.com/en/actions/concepts/runners/self-hosted-runners] | Finne ut hvordan man kjører lokale CI/CD listeners | Se forrige rute... | CI/CD fungerer |
 | [https://claude.ai/new] | Brukt for å effektivt integrere web panel med discord botten. | Hvor bra ai er. | Testet nettpanelet ig. |
 
