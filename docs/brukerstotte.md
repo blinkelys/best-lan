@@ -10,12 +10,39 @@
 
 | Kanal/kategori | Formål | Hvem kan lese? | Hvem kan skrive? |
 |---|---|---|---|
-| [Velkomst] | Hjelpe nye medlemmer i gang | [Fyll ut] | [Fyll ut] |
-| [Regler] | Felles regler | [Fyll ut] | [Fyll ut] |
-| [Hjelp] | Brukerstøtte | [Fyll ut] | [Fyll ut] |
-| [Temakanal] | [Fyll ut] | [Fyll ut] | [Fyll ut] |
+| Info |---|---|---|
+| announcements | Viktige beskjeder og kunngjøringer | Alle | Adminis |
+| lan-info | Informasjon om LAN-arrangementet | Alle | Adminis |
+| welcome | Hjelpe nye medlemmer i gang | Alle | Adminis |
+| rules | Felles regler for serveren | Alle | Adminis |
+| Text Channels |---|---|---|
+| general | Generell kommunikasjon | Alle | Alle |
+| media | Dele bilder og videoer | Alle | Alle |
+| memes | Dele memes og humor | Alle | Alle |
+| Voice channels |---|---|---|
+| General | Vanlig voice chats | Alle | Alle |
+| Background Lofi | Voice chat med bakgrunnsmusikk | Alle | Alle |
+| Join to create | Opprette egne voice chat | Alle | Alle |
+| Random | Tilfeldig voi cechat | Alle | Alle |
+| Tournaments VC |---|---|---|
+| Team-1 til Team-4 | Voice chat for turneringslag | Alle | Medlemmer av laget |
+| Val-1 og Val-2 | Voice chat for Valorant | Alle | Medlemmer av laget |
+| CS2-1 og CS2-2 | Voice chat for CS2 | Alle | Medlemmer av laget |
+| Support |---|---|---|
+| tickets | Opprette supportsaker | Alle | Alle |
+| user-tickets | Tickets sendt inn fra tickets kanalen | Admins | Admins |
+| bug-reports | Rapportere feil og tekniske problemer | Alle | Alle |
+| Admins |---|---|---|
+| ideas | Samle forslag til forbedringer | Adminis | Adminis |
+| logs | Loggføre hendelser på serveren | Adminis | Bots og Adminis |
+| admin-general | Intern kommunikasjon mellom administratorer | Adminis | Adminis |
+| admin-commands | Kanal for administratorkommandoer | Bots og Adminis | Bots og Adminis |
+| random-stuff | Uformell intern kommunikasjon | Adminis | Adminis |
+| Admin general | Privat voicechat for administratorer | Adminis | Adminis |
 
-Hvorfor passer strukturen målgruppen? [Fyll ut]
+
+
+Hvorfor passer strukturen målgruppen? [Strukturen er satte opp sån at alle medlemene skjønner hva alle kanalene er for, og hvordan de fungerer]
 
 ## 3. Roller og rettigheter
 
@@ -32,21 +59,26 @@ Dokumenter og begrunn eventuelle privilegerte intents. Rettigheter skal testes m
 
 ### Velkommen
 
-[Skriv en kort velkomsttekst til brukerne: hva serveren er for, og hva de kan gjøre her.]
+[@everyone
+
+Welcome to Best Server Inc, where we discuss, discover and have fun about everything! All issues can be reported to either @Pain of all time , @Potato of all time or @Bossman of all time ]
 
 ### Kom i gang
 
-1. Les velkomstinformasjonen i [kanal].
-2. Les reglene i [kanal].
-3. Velg eventuelle roller gjennom [fremgangsmåte].
+1. Les velkomstinformasjonen i [announcments og lan-info].
+2. Les reglene i [rules].
+3. Velg eventuelle roller gjennom [Channel & Roles].
 4. Bruk relevante kanaler og botkommandoer.
-5. Be om hjelp i [kanal eller ticket-system].
+5. Be om hjelp i [tickets].
 
 ### Kommandoer
 
-| Kommando | Hva gjør den? | Eksempel | Tilgang |
-|---|---|---|---|
-| [Kommando] | [Beskrivelse] | [Eksempel] | [Hvem kan bruke den?] |
+| Kommando | Hva gjør den? | Tilgang |
+|---|---|---|
+| [/embed] | [Lage embeds] | [Admins] |
+| [/setup_tickets] | [Får boten til å sende lag tickets meldingen] | [Admins] |
+| [/reload] | [Reloads all the cogs] | [Admins] |
+| [/update] | [Tar den nyeste versjonen fra GitHub og reload cogs] | [Admins] |
 
 Ta bare med kommandoer som faktisk finnes. Administrative kommandoer skal merkes tydelig.
 
@@ -54,19 +86,19 @@ Ta bare med kommandoer som faktisk finnes. Administrative kommandoer skal merkes
 
 ### Boten svarer ikke. Hva gjør jeg?
 
-Kontroller at kommando og kanal er riktige. Hvis problemet fortsetter, meld fra i [hjelpekanal] med tidspunkt, kommando og hva som skjedde. Ikke send token eller andre hemmeligheter.
+Kontroller at kommando og kanal er riktige. Hvis problemet fortsetter, meld fra i [Tickets] med tidspunkt, kommando og hva som skjedde. Ikke send token eller andre hemmeligheter.
 
 ### Jeg mangler tilgang. Hva gjør jeg?
 
-Noen kanaler og kommandoer er begrenset til bestemte roller. Kontakt [ansvarlig/kanal] dersom du mener tilgangen er feil.
+Noen kanaler og kommandoer er begrenset til bestemte roller. Kontakt [Admins] dersom du mener tilgangen er feil.
 
 ### Hvordan melder jeg en feil eller et regelbrudd?
 
-Bruk [kanal eller privat kontakt]. Ikke publiser sensitive opplysninger om hendelsen i en åpen kanal.
+Bruk [Tickets eller ta kontakt med Admins]. Ikke publiser sensitive opplysninger om hendelsen i en åpen kanal.
 
 ### [Spørsmål fra egen brukertest]
 
-[Svar]
+[Idk]
 
 ## 6. Rutine for supportsaker
 
