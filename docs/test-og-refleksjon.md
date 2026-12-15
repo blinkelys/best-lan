@@ -70,6 +70,7 @@ KI kan brukes som hjelp, men dere skal forstå og kunne forklare løsningen. Ikk
 | Verktøy | Hva ba vi om hjelp til? | Hva tok vi i bruk? | Hvordan verifiserte vi det? |
 |---|---|---|---|
 | Claude | Integrer web panel med discord botten. | Claude code. | Skumlas over koden, sjekket for åpenbare sikkerhets feil og kjørte gjennom ci/cd. |
+| [ChatGPT] | [Forklare hvordan forskjellig kode skulle fungere, lære spesefike discord kode og hjelp til problemer vi møtte] | [Kodeeksempler, forklaringer og hjelp til feilsøking] | [Testet koden i praksis, sjekket at funksjonene fungerte som forventet og kontrollerte eventuelle feil] |
 | [Verktøy] | [Kort beskrivelse] | [Fyll ut] | [Test eller dokumentasjon] |
 
 Hvis KI ikke er brukt, skriv det.
