@@ -135,3 +135,42 @@ Github blir som en backup av koden. Botten kan kjøres opp på ny uavhengig av n
 - Hvilemodus: De samme innstillingene i `/etc/systemd/logind.conf` ignorerer suspend- og hibernate-knappene samt lokkbryteren. Test at maskinen fortsetter å kjøre etter at lokket lukkes.
 - Sikkerhetsoppdateringer: Kjør `sudo apt update` og `sudo apt upgrade` regelmessig. Ved oppdateringer som krever omstart, varsle berørte brukere og kjør `sudo reboot`.
 - Ved avslutning av prosjektet: Dokumenter og overlever driftsoppsettet. Tilbakekall GitHub- og Tailscale-tilganger som ikke lenger skal brukes, tilbakekall Discord-token dersom boten ikke lenger skal driftes, og fjern lokale hemmeligheter og prosjektdata i henhold til skolens regler.
+
+## 8. Docker og containere
+
+Docker brukes til å kjøre boten i et isolert miljø. Docker Compose håndterer oppstart, stopp og gjenoppbygging av containerne.
+
+| Felt | Verdi |
+|---|---|
+| Compose-fil | `docker-compose.yml` |
+| Dockerfile | `Dockerfile` |
+| Oppstart | `docker compose up -d --build` |
+| Logger | `docker compose logs` |
+
+**Vanlige kommandoer**
+
+```bash
+# Se kjørende containere
+docker compose ps
+
+# Se logger
+docker compose logs -f
+
+# Starte containerne
+docker compose up -d
+
+# Bygge og starte på nytt
+docker compose up -d --build
+
+# Stoppe containerne
+docker compose down
+
+# Starte containerne på nytt
+docker compose restart
+```
+
+**Vedlikehold**
+
+Ved endringer i kildekoden må containeren bygges på nytt for at endringene skal tas i bruk. Dette gjøres med `docker compose up -d --build`.
+
+Docker sørger for at boten kjører isolert fra resten av operativsystemet. Containerne kan administreres uten å måtte starte hele serveren på nytt.
